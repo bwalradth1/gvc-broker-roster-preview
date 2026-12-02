@@ -27,10 +27,51 @@
       const src = by[b.companyNmls];
       if (src && src.firstFile) b.firstFile = clone(src.firstFile);
     });
+    mergeWorkbook(s, seed, by);
     if (seed.playbookHtml) s.playbookHtml = seed.playbookHtml;
     if (seed.playbookMarkdown) s.playbookMarkdown = seed.playbookMarkdown;
     if (seed.firstFileMeta) s.firstFileMeta = clone(seed.firstFileMeta);
     return s;
+  }
+  // Merge the Brock workbook layer (new shops, new LOs, conflicts, completeness) into a saved preview state.
+  function mergeWorkbook(s, seed, seedBrokerByNmls) {
+    if (!seed.meta || !seed.meta.workbook) return;
+    s.meta = Object.assign(s.meta || {}, clone(seed.meta));
+    if (seed.approvedList) s.approvedList = clone(seed.approvedList);
+    if (seed.stages) s.stages = clone(seed.stages);
+    const have = {};
+    s.brokers.forEach(b => { have[b.companyNmls] = b; });
+    const newNmls = {};
+    seed.brokers.forEach(sb => {
+      const b = have[sb.companyNmls];
+      if (!b) { s.brokers.push(clone(sb)); newNmls[sb.companyNmls] = true; return; }
+      ["workbook", "completeness", "pricingEngine", "dataSources", "flags", "contactCount", "shopCompPct", "uwFee", "feesSentDate", "mortgageeSentDate", "estimateCdDate", "estCdReceivedDate", "branchLicensingSentDate", "address", "companyPhone", "primaryContactName", "primaryContactEmail", "primaryContactPhone", "initialApprovalDate", "statusNote"].forEach(k => {
+        if (Object.prototype.hasOwnProperty.call(sb, k)) b[k] = clone(sb[k]);
+      });
+    });
+    const haveC = {};
+    s.contacts.forEach(c => { haveC[c.id] = c; });
+    seed.contacts.forEach(sc => {
+      const c = haveC[sc.id];
+      if (!c) { s.contacts.push(clone(sc)); return; }
+      ["wb", "conflicts", "completeness", "localOnlyFields", "title", "nmlsId", "email", "officePhone", "statesLicensed", "emailDomainFlag", "emailDomainNote"].forEach(k => {
+        if (Object.prototype.hasOwnProperty.call(sc, k)) c[k] = clone(sc[k]); else if (k === "conflicts" || k === "localOnlyFields") delete c[k];
+      });
+    });
+    s.meta.contactCount = s.contacts.length;
+    const nextAct = () => (s.activities.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) || 0) + 1;
+    seed.activities.forEach(a => {
+      const isNew = newNmls[a.companyNmls];
+      const dup = s.activities.some(x => String(x.companyNmls) === String(a.companyNmls) && ((a.key && x.key === a.key) || (isNew && x.body === a.body && x.createdAt === a.createdAt)));
+      if (!dup && (isNew || a.key)) { const c = clone(a); c.id = nextAct(); s.activities.push(c); }
+    });
+    const nextRem = () => (s.reminders.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) || 0) + 1;
+    seed.reminders.forEach(r => {
+      if (newNmls[r.companyNmls]) { const c = clone(r); c.id = nextRem(); s.reminders.push(c); }
+    });
+    seed.leaders.forEach(l => {
+      if (newNmls[l.companyNmls]) s.leaders.push(clone(l));
+    });
   }
   function loadState() {
     try {
@@ -56,6 +97,7 @@
     detailTab: "overview",
     firstFileMode: "quiet",
     firstFileAe: "",
+    approved: { q: "", ae: "", conflicts: false, incomplete: false, sort: "name", dir: 1 },
     toastTimer: null
   };
 
@@ -191,12 +233,39 @@
     return d >= 0 && d <= 5; // today Tue Nov 17 through Sun Nov 22
   }
   function aeClass(name) {
-    if (!name) return "";
+    if (!name || name === "Unassigned") return "";
     return name.indexOf("Ashley") >= 0 ? "ashley" : "jim";
   }
   function stageLabel(id) {
     const s = (state.stages || []).find(x => x.id === id);
     return s ? s.label : id;
+  }
+  const CORE_LABELS = { name: "Name", title: "Title", nmls_id: "NMLS ID", email: "Email", cell: "Cell", office: "Office phone", states: "States licensed", state_ids: "State license IDs", retr_profile: "RETR profile link", prod_3mo: "Production 3 mo" };
+  const CORE_KEYS = Object.keys(CORE_LABELS);
+  const SOCIAL_LABELS = { linkedin: "LinkedIn", facebook: "Facebook", instagram: "Instagram", website: "Website" };
+  function infoClass(p) { return p == null ? "none" : (p >= 80 ? "hi" : (p >= 50 ? "mid" : "lo")); }
+  function infoBadge(p, title) {
+    return `<span class="info-badge ${infoClass(p)}" title="${esc(title || "Info completeness")}">${p == null ? "—" : p + "%"}</span>`;
+  }
+  function infoBar(p) {
+    return `<span class="info-bar ${infoClass(p)}"><i style="width:${p == null ? 0 : p}%"></i></span>`;
+  }
+  function fieldStatus(c, key) {
+    const cm = c.completeness || {};
+    if ((cm.na || []).indexOf(key) >= 0) return "n/a";
+    if ((cm.conf || cm.conflict || []).indexOf(key) >= 0) return "conflict";
+    if ((cm.missing || []).indexOf(key) >= 0) return "missing";
+    return "present";
+  }
+  function contactInfoCell(c) {
+    const cm = c.completeness;
+    if (!cm) return "—";
+    const miss = (cm.missing || []).map(k => CORE_LABELS[k]).filter(Boolean);
+    const conf = (cm.conflict || []).map(k => CORE_LABELS[k]).filter(Boolean);
+    const tip = (miss.length ? "Missing: " + miss.join(", ") : "No core gaps") + (conf.length ? " · Conflicting: " + conf.join(", ") : "") + " · Social/web " + (cm.socialPresent || 0) + "/4";
+    return `<div class="info-cell">${infoBadge(cm.corePct, tip)} ${infoBar(cm.corePct)}
+      ${conf.length ? `<span class="pill warn" title="${esc(conf.join(", "))}">${conf.length} conflict${conf.length > 1 ? "s" : ""}</span>` : ""}
+      <div class="faint">${miss.length ? "Missing: " + esc(miss.join(", ")) : "Core fields present"}</div></div>`;
   }
   function brokerByNmls(nmls) { return state.brokers.find(b => String(b.companyNmls) === String(nmls)); }
   function contactsFor(nmls) { return state.contacts.filter(c => String(c.companyNmls) === String(nmls)); }
@@ -259,6 +328,7 @@
       renderFirstFile();
     }
     else if (view === "playbook") renderPlaybook();
+    else if (view === "approved") renderApproved();
     else renderPipeline();
   }
 
@@ -271,7 +341,7 @@
         `<div class="funnel-card" data-stage="${id}" data-go-stage="${id}" title="${esc(helps[id] || "")}">
           <div class="k">${esc(stageLabel(id))}</div>
           <div class="n">${c[id] || 0}</div>
-          <div class="h">${id === "approved" ? "Seeded from the approved list" : "None seeded"}</div>
+          <div class="h">${id === "approved" ? "Seeded from the approved list" : (id === "prospect" && c[id] ? "Workbook sheet, not on the approved list" : "None seeded")}</div>
         </div>`
       ).join("") + `</div>`;
   }
@@ -393,6 +463,14 @@
     </div>`;
   }
 
+  function shopInfoCell(b) {
+    const cm = b.completeness;
+    if (!cm) return "—";
+    return `<div class="info-cell" title="LO core info average ${cm.loAvgPct == null ? "n/a" : cm.loAvgPct + "%"} · shop-level info ${cm.shopPct}%">
+      ${infoBadge(cm.loAvgPct, "Average LO core-contact completeness")} ${infoBar(cm.loAvgPct)}
+      <div class="faint">Shop ${cm.shopPct}%${cm.loWithConflicts ? " · " + cm.loWithConflicts + " LO conflict" + (cm.loWithConflicts > 1 ? "s" : "") : ""}</div></div>`;
+  }
+
   function renderRoster() {
     let rows = applyFilters(state.brokers);
     const { key, dir } = ui.sort;
@@ -412,7 +490,7 @@
           <table>
             <thead>
               <tr>
-                ${[["name", "Shop"], ["ae", "AE / owner"], ["hq", "HQ"], ["stage", "Stage"], ["prod", "Production"], ["contacts", "Contacts"], ["next", "Next step"], ["due", "Due"]].map(([k, l]) =>
+                ${[["name", "Shop"], ["ae", "AE / owner"], ["hq", "HQ"], ["stage", "Stage"], ["prod", "Production"], ["contacts", "Contacts"], ["info", "Info complete"], ["next", "Next step"], ["due", "Due"]].map(([k, l]) =>
                   `<th data-sort="${k}" class="${k === "prod" || k === "contacts" ? "num" : ""}">${l}${ui.sort.key === k ? (ui.sort.dir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}
               </tr>
             </thead>
@@ -427,6 +505,7 @@
                   <td><span class="stage ${esc(b.stage)}">${esc(stageLabel(b.stage))}</span></td>
                   <td class="num">${productionCell(b)}</td>
                   <td class="num">${b.contactCount}</td>
+                  <td>${shopInfoCell(b)}</td>
                   <td>${esc(b.nextStep || "—")}</td>
                   <td><span class="due ${dc}">${rem ? esc(dueLabel(rem.dueDate)) : "—"}</span><div class="faint">${rem ? fmtDate(rem.dueDate) : ""}</div></td>
                 </tr>`;
@@ -445,6 +524,7 @@
     if (key === "stage") return b.stage || "";
     if (key === "prod") return hasLicensedKpi(b) ? (Number(b.volumeLicensed3mo) || 0) : (b.volume3mo || b.volumeYtd || -1);
     if (key === "contacts") return b.contactCount || 0;
+    if (key === "info") return ((b.completeness || {}).loAvgPct == null ? -1 : (b.completeness || {}).loAvgPct);
     if (key === "next") return b.nextStep || "";
     if (key === "due") return (openReminder(b) || {}).dueDate || "9999-99-99";
     return (b.name || "").toLowerCase();
@@ -502,6 +582,78 @@
     bindCommon();
   }
 
+  function wbLabel() {
+    return (state.meta && state.meta.workbook && state.meta.workbook.sourceShort) || "Source: Brock workbook (Dec 2, 2026)";
+  }
+  function contactWbBadges(c) {
+    const w = c.wb || {};
+    let out = "";
+    if (w.status === "new") out += ` <span class="pill info" title="${esc(wbLabel())}">New from workbook</span>`;
+    if (w.status === "prior_only") out += ` <span class="pill warn" title="On the earlier list, not on the workbook roster">Earlier list only</span>`;
+    if (w.highlightNote) out += ` <span class="pill placeholder" title="${esc(w.highlightNote)}">Highlighted</span>`;
+    if (w.nameNote) out += ` <span class="faint">(${esc(w.nameNote)})</span>`;
+    return out;
+  }
+  function contactConflictsHtml(c) {
+    const list = c.conflicts || [];
+    if (!list.length) return "";
+    return `<div class="conflict-box">${list.map(x => x.withheld
+      ? `<div><strong>${esc(x.label)}</strong>: earlier list and workbook differ (values held in the local-only build, not shown on the public page)</div>`
+      : `<div><strong>${esc(x.label)}</strong>: earlier “${esc(x.current)}” vs workbook “${esc(x.workbook)}” (both kept)</div>`).join("")}</div>`;
+  }
+  function completenessPanel(b, contacts) {
+    const cm = b.completeness;
+    if (!cm) return "";
+    const fc = cm.fieldCounts || {};
+    const rows = CORE_KEYS.map(k => {
+      const f = fc[k] || { present: 0, missing: 0, conflict: 0 };
+      const total = f.present + f.missing + f.conflict;
+      const pct = total ? Math.round(100 * f.present / total) : null;
+      return `<tr><td>${esc(CORE_LABELS[k])}</td><td class="num">${f.present}</td><td class="num">${f.missing}</td><td class="num">${f.conflict}</td><td>${infoBar(pct)} ${pct == null ? "" : pct + "%"}</td></tr>`;
+    }).join("");
+    const shopLabels = { address: "Address", company_phone: "Company phone", primary_contact: "Primary contact (name, email, phone)", ae: "AE", engine: "Pricing engine", comp: "Comp %", uw_fee: "UW fee", approval: "Initial approval date", website: "Website", linkedin: "LinkedIn", facebook: "Facebook", instagram: "Instagram", prod_3mo: "3-month production" };
+    const worst = contacts.filter(c => c.completeness).slice().sort((a, c2) => a.completeness.corePct - c2.completeness.corePct).slice(0, 5);
+    return `<div class="panel" style="margin:0 0 16px" data-shot="completeness">
+      <h3>Info completeness ${infoBadge(cm.loAvgPct, "Average LO core completeness")} <span class="muted" style="font-weight:500">LO core average · shop-level ${cm.shopPct}%</span></h3>
+      <p class="muted">Core LO fields: name, title, NMLS ID, email, cell, office phone, states licensed, state license IDs, RETR profile link, 3-month production. Social/web (LinkedIn, Facebook, Instagram, website) are not collected yet for any LO. ${esc(wbLabel())}; RETR contact cards still to scrape.</p>
+      <div class="grid-2">
+        <div class="table-wrap"><table><thead><tr><th>LO field</th><th class="num">Present</th><th class="num">Missing</th><th class="num">Conflict</th><th>Coverage</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div>
+          <p><strong>${cm.loCount}</strong> LOs · <strong>${cm.loComplete}</strong> with 90%+ core info · <strong>${cm.loWithConflicts}</strong> with a conflict</p>
+          <p class="muted">Shop-level gaps: ${cm.shopMissing && cm.shopMissing.length ? esc(cm.shopMissing.map(k => shopLabels[k] || k).join(", ")) : "none"}.</p>
+          ${worst.length ? `<p class="muted" style="margin-bottom:4px">Least complete LOs:</p><ul class="mini">${worst.map(c => `<li>${esc([c.firstName, c.lastName].filter(Boolean).join(" "))} ${infoBadge(c.completeness.corePct)}</li>`).join("")}</ul>` : ""}
+        </div>
+      </div>
+    </div>`;
+  }
+  function workbookPanel(b) {
+    const w = b.workbook;
+    if (!w) return "";
+    const fmtPct = v => (v == null ? "—" : Number(v).toFixed(2) + "%");
+    const row = (l, v) => `<tr><td class="muted">${esc(l)}</td><td>${v == null || v === "" ? "—" : esc(v)}</td></tr>`;
+    const conf = (w.conflicts || []).map(x => `<tr class="conflict-row"><td>${esc(x.label)}</td><td>${esc(x.current)}</td><td>${esc(x.workbook)}</td></tr>`).join("");
+    return `<div class="panel" style="margin-top:14px" data-shot="workbook">
+      <h3>Brock workbook data <span class="pill info">${esc(w.source)}</span> ${w.newShop ? `<span class="pill ok">New shop from workbook</span>` : ""} ${w.onApprovedList ? "" : `<span class="pill warn">Not on the List of Brokers</span>`}</h3>
+      <p class="muted">${esc(wbLabel())}. Sheet “${esc(w.sheetName)}”${w.listName ? " · listed as “" + esc(w.listName) + "”" : ""}. Where the workbook and the earlier data disagree, both are kept and the difference is shown here. Blank fields were filled only where the earlier data had nothing${w.filledFromWorkbook && w.filledFromWorkbook.length ? " (filled: " + esc(w.filledFromWorkbook.join(", ")) + ")" : ""}.</p>
+      <div class="grid-2">
+        <table><tbody>
+          ${row("AE (workbook)", w.ae)}${row("Pricing engine", w.engine)}${row("Comp", fmtPct(w.compPct))}${row("UW fee", w.uwFee != null ? moneyFull(w.uwFee) : null)}
+          ${row("Creds status key", w.credsKey)}${row("Affiliated business", w.affiliatedBusiness)}
+          ${row("Initial approval", w.approval && fmtDate(w.approval))}${row("GVC fees sent", w.feesSent && fmtDate(w.feesSent))}${row("Mortgagee sent", w.mortgageeSent && fmtDate(w.mortgageeSent))}
+          ${row("Est CD requested", w.estCdRequested && fmtDate(w.estCdRequested))}${row("Est CD received", w.estCdReceived && fmtDate(w.estCdReceived))}${row("Branch licensing sent", w.branchLicensingSent && fmtDate(w.branchLicensingSent))}
+        </tbody></table>
+        <table><tbody>
+          ${row("Address", w.address)}${row("Phone", w.phone)}${row("Contact person", [w.contactName, w.contactEmail, w.contactPhone].filter(Boolean).join(" · "))}
+          ${row("Roster on sheet", w.rosterCount + " LOs")}
+          ${row("States licensed (union of LO rows)", (w.loStates || []).join(", "))}
+          ${row("States where the shop holds a license", (w.shopLicenseStates || []).join(", "))}
+        </tbody></table>
+      </div>
+      ${(w.notes || []).length ? `<div class="flags" style="margin-top:10px">${w.notes.map(n => `<div class="flag info">Workbook note: ${esc(n)}</div>`).join("")}</div>` : ""}
+      ${conf ? `<h3 style="margin-top:12px">Conflicts (both values kept)</h3><div class="table-wrap"><table><thead><tr><th>Field</th><th>Earlier data (shown above)</th><th>Workbook</th></tr></thead><tbody>${conf}</tbody></table></div>` : `<p class="muted">No shop-level conflicts with the workbook.</p>`}
+    </div>`;
+  }
+
   function renderDetail(nmls) {
     const b = brokerByNmls(nmls);
     if (!b) {
@@ -523,14 +675,14 @@
     let tabHtml = "";
     if (tab === "contacts") {
       tabHtml = `
-        <div class="muted" style="margin-bottom:8px">${contacts.length} business contacts from the approved-list extracts.
+        <div class="muted" style="margin-bottom:8px">${contacts.length} business contacts from the approved-list extracts and ${esc(wbLabel())}.
           ${offEmail.length ? `<span class="pill warn">${offEmail.length} flagged email domain${offEmail.length > 1 ? "s" : ""}</span>` : ""}</div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Name</th><th>Title</th><th>NMLS</th><th>Email</th><th>Office</th><th>Cell</th><th>Licensed</th><th>Rate sheets</th></tr></thead>
+            <thead><tr><th>Name</th><th>Title</th><th>NMLS</th><th>Email</th><th>Office</th><th>Cell</th><th>Licensed</th><th>Rate sheets</th><th>Info</th></tr></thead>
             <tbody>
               ${contacts.map(c => `<tr>
-                <td>${esc([c.firstName, c.middleName, c.lastName, c.suffix].filter(Boolean).join(" "))}${c.emailDomainFlag ? ` <span class="pill warn">Off-company email</span>` : ""}</td>
+                <td>${esc([c.firstName, c.middleName, c.lastName, c.suffix].filter(Boolean).join(" "))}${c.emailDomainFlag ? ` <span class="pill warn">Off-company email</span>` : ""}${contactWbBadges(c)}</td>
                 <td>${esc(c.title || "—")}</td>
                 <td>${esc(c.nmlsId || "—")}</td>
                 <td>${esc(c.email || "—")}${c.emailDomainNote ? `<div class="faint">${esc(c.emailDomainNote)}</div>` : ""}</td>
@@ -538,6 +690,7 @@
                 <td>${esc(c.cellPhone || "—")}</td>
                 <td>${esc(c.statesLicensed || "—")}</td>
                 <td>${c.receiveRateSheets ? "Yes" : "—"}</td>
+                <td>${contactInfoCell(c)}${contactConflictsHtml(c)}</td>
               </tr>`).join("")}
             </tbody>
           </table>
@@ -628,7 +781,7 @@
                 <select name="stage">${state.stages.map(s => `<option value="${s.id}" ${s.id === b.stage ? "selected" : ""}>${esc(s.label)}</option>`).join("")}</select>
               </div>
               <div class="field"><label>AE / owner</label>
-                <select name="ae">${state.aes.map(a => `<option ${a === b.ae ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+                <select name="ae">${state.aes.concat(state.aes.indexOf(b.ae) < 0 && b.ae ? [b.ae] : []).map(a => `<option ${a === b.ae ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
               </div>
               <div class="field"><label>Next step</label><textarea name="next">${esc(b.nextStep || "")}</textarea></div>
               <div class="field"><label>Due date</label><input type="date" name="due" value="${esc((rem && rem.dueDate) || b.nextDueDate || "")}"></div>
@@ -639,10 +792,11 @@
         </div>
         <div class="panel" style="margin-top:14px">
           <h3>Shop-level fee schedule (from the approved list)</h3>
-          <p class="muted">These are shop business terms from the Oct 22 list, not LO or recruit compensation. Hidden from this pane if Brock wants them left out of the CRM.</p>
+          <p class="muted">These are shop business terms from the Oct 22 list and ${esc(wbLabel().replace("Source: ", ""))}, not LO or recruit compensation. Hidden from this pane if Brock wants them left out of the CRM.</p>
           <p>Shop comp ${b.shopCompPct != null ? b.shopCompPct.toFixed(2) + "%" : "—"} · UW fee ${b.uwFee != null ? moneyFull(b.uwFee) : "—"}</p>
           <p class="muted">Fees sent ${fmtDate(b.feesSentDate)} · Mortgagee sent ${fmtDate(b.mortgageeSentDate)} · Estimate CD ${fmtDate(b.estimateCdDate)} · CD received ${fmtDate(b.estCdReceivedDate)} · Branch licensing sent ${fmtDate(b.branchLicensingSentDate)}</p>
-        </div>`;
+        </div>
+        ${workbookPanel(b)}`;
     }
 
     let prodKpi;
@@ -694,6 +848,7 @@
           ${hasLicensedKpi(b) ? "" : `<div class="kpi"><div class="k">Activity</div><div class="v">${acts.length}</div><div class="s">Notes and preview-seeded log rows</div></div>`}
         </div>
         ${splitPanel}
+        ${completenessPanel(b, contacts)}
         ${firstFilePanel(b)}
         <div class="tabs">
           ${[["overview", "Overview"], ["contacts", "Contacts"], ["production", "Production"], ["activity", "Activity log"], ["reminders", "Reminders"]].map(([id, l]) =>
@@ -810,6 +965,119 @@
     if (sel) sel.addEventListener("change", () => {
       ui.firstFileAe = sel.value;
       renderFirstFile();
+    });
+  }
+
+
+  function approvedRows() {
+    const list = (state.approvedList || []).map(a => {
+      const b = a.brokerId ? brokerByNmls(a.brokerId) : null;
+      return Object.assign({}, a, { broker: b });
+    });
+    const f = ui.approved;
+    const q = (f.q || "").trim().toLowerCase();
+    return list.filter(a => {
+      const b = a.broker;
+      if (f.ae && (a.ae || (b && b.ae)) !== f.ae) return false;
+      if (f.conflicts && !(b && b.workbook && ((b.workbook.conflicts || []).length || (b.completeness && b.completeness.loWithConflicts)))) return false;
+      if (f.incomplete && !(b && b.completeness && b.completeness.loAvgPct != null && b.completeness.loAvgPct < 60)) return false;
+      if (q) {
+        const hay = [a.listName, a.sheetName, a.ae, a.engine, b && b.workbook && b.workbook.engine, a.brokerId, (a.loStates || []).join(" ")].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function renderApproved() {
+    const meta = (state.meta && state.meta.workbook) || {};
+    const cws = meta.companyWideStates || {};
+    const rows = approvedRows().slice().sort((a, b) => {
+      const k = ui.approved.sort, d = ui.approved.dir;
+      const val = x => {
+        const br = x.broker, cm = br && br.completeness;
+        if (k === "ae") return x.ae || "";
+        if (k === "engine") return (br && br.workbook && br.workbook.engine) || x.engine || "";
+        if (k === "los") return br ? br.contactCount : 0;
+        if (k === "info") return cm && cm.loAvgPct != null ? cm.loAvgPct : -1;
+        if (k === "approved") return (br && br.initialApprovalDate) || "9999";
+        return (x.listName || x.sheetName || "").toLowerCase();
+      };
+      const va = val(a), vb = val(b);
+      return va < vb ? -d : (va > vb ? d : 0);
+    });
+    const aes = state.aes || [];
+    const th = (k, l, cls) => `<th data-asort="${k}" class="${cls || ""}">${l}${ui.approved.sort === k ? (ui.approved.dir > 0 ? " ↑" : " ↓") : ""}</th>`;
+    const compare = (cws.inWorkbookNotInLicensed27 || []).length || (cws.licensed27NotInWorkbookTotal || []).length;
+    $("#app").innerHTML = `
+      <div class="wrap" data-view="approved">
+        <div class="panel" style="margin-bottom:14px">
+          <h3>Approved broker list <span class="pill info">${esc(meta.source || "Brock workbook")}</span></h3>
+          <p class="muted">${esc(meta.sourceShort || "")} · ${esc(String(meta.listBrokers || 0))} brokers on the List of Brokers, ${esc(String(meta.shopSheets || 0))} shop sheets (${esc(String((meta.newShops || []).length))} not in the earlier data), blank template sheets skipped (${esc((meta.blankSheets || []).join(", ") || "none")}). Each broker links to its shop page.</p>
+          <div class="grid-2">
+            <div>
+              <p><strong>Company-wide “States Initially Approved” column:</strong> ${esc((cws.initialRaw || []).join(", ") || "—")}</p>
+              <p><strong>Company-wide “Total List of States Approved” column:</strong> ${esc((cws.totalRaw || []).join(", ") || "—")}</p>
+              <p class="faint">Both columns are company-wide lists in the workbook, not per broker. “TN / TX / VA - Ashley” is carried as written; its meaning needs Brock.</p>
+            </div>
+            <div>
+              ${compare ? `<div class="flag warn">Compared with GVC’s 27 licensed states: the workbook total includes ${esc((cws.inWorkbookNotInLicensed27 || []).join(", ") || "none")} (not licensed${(cws.notApprovedInWorkbook || []).length ? "; the workbook itself marks " + esc(cws.notApprovedInWorkbook.join(", ")) + " Not Approved" : ""}) and does not list ${esc((cws.licensed27NotInWorkbookTotal || []).join(", ") || "none")} (licensed). Both lists are kept; nothing was changed.</div>` : ""}
+            </div>
+          </div>
+        </div>
+        <div class="toolbar" data-shot="approved-filters">
+          <input type="search" placeholder="Search broker, AE, engine, state…" data-afilter="q" value="${esc(ui.approved.q)}">
+          <select data-afilter="ae"><option value="">All AEs</option>${aes.map(a => `<option ${a === ui.approved.ae ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+          <label class="muted" style="display:flex;gap:6px;align-items:center;font-weight:650"><input type="checkbox" data-afilter="conflicts" ${ui.approved.conflicts ? "checked" : ""}> Has conflicts</label>
+          <label class="muted" style="display:flex;gap:6px;align-items:center;font-weight:650"><input type="checkbox" data-afilter="incomplete" ${ui.approved.incomplete ? "checked" : ""}> LO info under 60%</label>
+        </div>
+        <div class="muted" style="margin:-6px 0 8px">${rows.length} of ${(state.approvedList || []).length} brokers</div>
+        <div class="table-wrap" data-shot="approved-table">
+          <table>
+            <thead><tr>${th("name", "Broker")}${th("ae", "AE")}${th("engine", "Pricing engine")}<th>Comp / UW fee</th><th>Creds key</th>${th("approved", "Approved")}<th>States (LO rows)</th>${th("los", "LOs", "num")}${th("info", "Info complete")}<th>Conflicts</th></tr></thead>
+            <tbody>
+              ${rows.map(a => {
+                const b = a.broker, w = (b && b.workbook) || {};
+                const nconf = b ? ((w.conflicts || []).length + ((b.completeness && b.completeness.loWithConflicts) || 0)) : 0;
+                const name = a.listName || a.sheetName || "";
+                const states = a.loStates || [];
+                const aeShown = a.ae || (b && b.ae) || "Unassigned";
+                const aeDiff = b && a.ae && b.ae && b.ae !== a.ae && b.ae !== "Unassigned";
+                return `<tr class="${b ? "clickable" : ""}" ${b ? `data-nmls="${esc(b.companyNmls)}"` : ""}>
+                  <td class="shop-cell">${b ? `<a href="#/broker/${esc(b.companyNmls)}">${esc(name)}</a>` : esc(name)}
+                    <span class="sub">${b ? "NMLS " + esc(b.companyNmls) : "No detail sheet"}${a.listName && a.sheetName && a.sheetName !== a.listName ? " · sheet “" + esc(a.sheetName) + "”" : ""}${a.onList === false ? " · not on the List of Brokers" : ""}${w.newShop ? " · new from workbook" : ""}</span></td>
+                  <td><span class="ae-chip ${aeClass(aeShown)}">${esc(aeShown)}</span>${aeDiff ? `<div class="faint">CRM: ${esc(b.ae)}</div>` : ""}</td>
+                  <td>${esc(w.engine || a.engine || "—")}${a.engine && w.engine && a.engine.toLowerCase() !== w.engine.toLowerCase() ? `<div class="faint">List: ${esc(a.engine)}</div>` : ""}</td>
+                  <td>${b ? esc((w.compPct != null ? Number(w.compPct).toFixed(2) + "%" : (b.shopCompPct != null ? b.shopCompPct.toFixed(2) + "%" : "—")) + " · " + (b.uwFee != null ? "$" + Number(b.uwFee).toLocaleString("en-US") : "—")) : "—"}${b && w.uwFee != null && b.uwFee != null && Number(b.uwFee) !== Number(w.uwFee) ? `<div class="faint">workbook UW $${Number(w.uwFee).toLocaleString("en-US")}</div>` : ""}</td>
+                  <td>${esc(w.credsKey || "—")}</td>
+                  <td>${b ? fmtDate(b.initialApprovalDate) : "—"}</td>
+                  <td title="${esc(states.join(", "))}">${states.length ? esc(states.slice(0, 8).join(", ")) + (states.length > 8 ? " +" + (states.length - 8) : "") : "—"}${(a.shopLicenseStates || []).length ? `<div class="faint">Shop licensed: ${esc(a.shopLicenseStates.join(", "))}</div>` : ""}</td>
+                  <td class="num">${b ? b.contactCount : "—"}</td>
+                  <td>${b ? shopInfoCell(b) : "—"}</td>
+                  <td>${nconf ? `<span class="pill warn">${nconf}</span>` : `<span class="muted">—</span>`}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+        <p class="faint" style="margin-top:10px">${esc(meta.publicBuildNote || "")}</p>
+        ${aboutHtml()}
+      </div>`;
+    bindCommon();
+    $all("[data-afilter]").forEach(el => {
+      const evn = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evn, () => {
+        const key = el.getAttribute("data-afilter");
+        ui.approved[key] = el.type === "checkbox" ? el.checked : el.value;
+        renderApproved();
+        if (key === "q") { const box = $("[data-afilter=q]"); if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); } }
+      });
+    });
+    $all("[data-asort]").forEach(h => {
+      h.addEventListener("click", () => {
+        const k = h.getAttribute("data-asort");
+        if (ui.approved.sort === k) ui.approved.dir *= -1; else { ui.approved.sort = k; ui.approved.dir = 1; }
+        renderApproved();
+      });
     });
   }
 
