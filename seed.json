@@ -7854,7 +7854,7 @@
         {
           "code": "retr-cards",
           "severity": "info",
-          "text": "18 RETR contact card(s) merged for this shop. Source: RETR contact cards.",
+          "text": "32 RETR contact card(s) merged for this shop. Source: RETR contact cards.",
           "createdAt": "2026-12-02T15:30:00-05:00"
         }
       ],
@@ -7991,10 +7991,10 @@
           "facebook",
           "instagram"
         ],
-        "loAvgPct": 70,
+        "loAvgPct": 71,
         "loCount": 87,
-        "loComplete": 11,
-        "loWithConflicts": 13,
+        "loComplete": 15,
+        "loWithConflicts": 23,
         "fieldCounts": {
           "name": {
             "present": 87,
@@ -8002,9 +8002,9 @@
             "conflict": 0
           },
           "title": {
-            "present": 87,
+            "present": 86,
             "missing": 0,
-            "conflict": 0
+            "conflict": 1
           },
           "nmls_id": {
             "present": 67,
@@ -8022,14 +8022,14 @@
             "conflict": 0
           },
           "office": {
-            "present": 14,
-            "missing": 73,
+            "present": 16,
+            "missing": 71,
             "conflict": 0
           },
           "states": {
-            "present": 47,
+            "present": 37,
             "missing": 28,
-            "conflict": 12
+            "conflict": 22
           },
           "state_ids": {
             "present": 32,
@@ -8037,8 +8037,8 @@
             "conflict": 0
           },
           "retr_profile": {
-            "present": 18,
-            "missing": 69,
+            "present": 32,
+            "missing": 55,
             "conflict": 0
           },
           "prod_3mo": {
@@ -9731,7 +9731,7 @@
         {
           "code": "retr-cards",
           "severity": "info",
-          "text": "52 RETR contact card(s) merged for this shop. Source: RETR contact cards.",
+          "text": "60 RETR contact card(s) merged for this shop. Source: RETR contact cards.",
           "createdAt": "2026-12-02T15:30:00-05:00"
         }
       ],
@@ -9853,7 +9853,7 @@
           "facebook",
           "instagram"
         ],
-        "loAvgPct": 54,
+        "loAvgPct": 55,
         "loCount": 304,
         "loComplete": 0,
         "loWithConflicts": 33,
@@ -9884,13 +9884,13 @@
             "conflict": 1
           },
           "office": {
-            "present": 46,
-            "missing": 258,
+            "present": 52,
+            "missing": 252,
             "conflict": 0
           },
           "states": {
-            "present": 52,
-            "missing": 249,
+            "present": 59,
+            "missing": 242,
             "conflict": 3
           },
           "state_ids": {
@@ -9899,8 +9899,8 @@
             "conflict": 0
           },
           "retr_profile": {
-            "present": 53,
-            "missing": 251,
+            "present": 61,
+            "missing": 243,
             "conflict": 0
           },
           "prod_3mo": {
@@ -10009,7 +10009,7 @@
         {
           "code": "retr-cards",
           "severity": "info",
-          "text": "29 RETR contact card(s) merged for this shop. Source: RETR contact cards.",
+          "text": "44 RETR contact card(s) merged for this shop. Source: RETR contact cards.",
           "createdAt": "2026-12-02T15:30:00-05:00"
         }
       ],
@@ -10119,10 +10119,10 @@
           "facebook",
           "instagram"
         ],
-        "loAvgPct": 69,
+        "loAvgPct": 71,
         "loCount": 85,
-        "loComplete": 1,
-        "loWithConflicts": 24,
+        "loComplete": 3,
+        "loWithConflicts": 31,
         "fieldCounts": {
           "name": {
             "present": 85,
@@ -10145,19 +10145,19 @@
             "conflict": 4
           },
           "cell": {
-            "present": 9,
-            "missing": 76,
+            "present": 12,
+            "missing": 73,
             "conflict": 0
           },
           "office": {
-            "present": 81,
+            "present": 80,
             "missing": 0,
-            "conflict": 4
+            "conflict": 5
           },
           "states": {
-            "present": 63,
+            "present": 56,
             "missing": 1,
-            "conflict": 21
+            "conflict": 28
           },
           "state_ids": {
             "present": 70,
@@ -10165,8 +10165,8 @@
             "conflict": 1
           },
           "retr_profile": {
-            "present": 29,
-            "missing": 56,
+            "present": 44,
+            "missing": 41,
             "conflict": 0
           },
           "prod_3mo": {
@@ -17275,17 +17275,55 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
-          "title",
-          "cell",
-          "retr_profile"
+          "title"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "NC, SC",
+          "workbook": "NC",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/285728",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -17351,17 +17389,56 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "cell",
-          "retr_profile"
+          "cell"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "FL, NJ, NC, PA, VA",
+          "workbook": "FL, NC, PA, VA",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1078335",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -18226,17 +18303,64 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "conflict",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "present",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 60,
+        "corePresent": 6,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "cell",
-          "retr_profile"
+          "cell"
         ],
-        "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "conflict": [
+          "office",
+          "states"
+        ],
+        "socialPresent": 1,
+        "socialMissing": [
+          "linkedin",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "officePhone",
+          "label": "Office phone",
+          "current": "7324066277",
+          "workbook": "919-438-0331",
+          "source": "retr-card",
+          "sensitive": false
+        },
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "CA, FL, NC, TX",
+          "workbook": "FL, NC",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1025280",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -18454,17 +18578,56 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "cell",
-          "retr_profile"
+          "cell"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "FL, TX",
+          "workbook": "FL",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/216009",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -19469,17 +19632,44 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 90,
+        "corePresent": 9,
         "coreApplicable": 10,
         "missing": [
-          "title",
-          "cell",
-          "retr_profile"
+          "title"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/266836",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -19621,17 +19811,45 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "cell",
-          "retr_profile"
+          "cell"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1294595",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -19698,18 +19916,57 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 60,
         "corePresent": 6,
         "coreApplicable": 10,
         "missing": [
           "title",
           "cell",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "TX",
+          "workbook": "Texas - SML",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/390982",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -19737,17 +19994,56 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "cell",
-          "retr_profile"
+          "cell"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "GA, TX",
+          "workbook": "GA",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1332996",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -19974,18 +20270,46 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 60,
-        "corePresent": 6,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 70,
+        "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title",
           "cell",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1380208",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -20013,18 +20337,57 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 60,
         "corePresent": 6,
         "coreApplicable": 10,
         "missing": [
           "title",
           "cell",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "TX",
+          "workbook": "Texas - SML",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1371219",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -20905,17 +21268,44 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 90,
+        "corePresent": 9,
         "coreApplicable": 10,
         "missing": [
-          "title",
-          "cell",
-          "retr_profile"
+          "title"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/282715",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -20943,17 +21333,45 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "cell",
-          "retr_profile"
+          "cell"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1336626",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -20981,17 +21399,45 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "cell",
-          "retr_profile"
+          "cell"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1385784",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -21136,18 +21582,46 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 60,
-        "corePresent": 6,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 70,
+        "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title",
           "cell",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1395956",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -21200,7 +21674,7 @@
       "cellPhone": null,
       "email": "deepa@vemamortgage.com",
       "nmlsId": "2749571",
-      "statesLicensed": null,
+      "statesLicensed": "California - DFPI",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -21213,19 +21687,49 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "present",
+          "states": "missing",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 60,
+        "corePresent": 6,
         "coreApplicable": 10,
         "missing": [
           "title",
           "cell",
           "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1399549",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "States licensed"
+        ]
       }
     },
     {
@@ -32767,7 +33271,7 @@
       "cellPhone": null,
       "email": "Alexis@easemortgage.com",
       "nmlsId": "2309790",
-      "statesLicensed": null,
+      "statesLicensed": "AL, AZ, AR, DC, FL, IA, KS, MI, MN, ND, OH, OK, OR, PA, SD, TN, VA, WA, WI, WY",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -32780,20 +33284,49 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 40,
-        "corePresent": 4,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "missing",
+          "office": "missing",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 60,
+        "corePresent": 6,
         "coreApplicable": 10,
         "missing": [
           "title",
           "cell",
           "office",
-          "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1058819",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "States licensed"
+        ]
       }
     },
     {
@@ -33315,7 +33848,7 @@
       "cellPhone": "208-412-9505",
       "email": "amacias@easemortgage.com",
       "nmlsId": "2520622",
-      "statesLicensed": null,
+      "statesLicensed": "ID",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -33328,19 +33861,47 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "present"
+        },
+        "corePct": 70,
+        "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title",
           "office",
-          "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 1,
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1171907",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "States licensed"
+        ]
       }
     },
     {
@@ -34152,11 +34713,11 @@
       "middleName": null,
       "lastName": "Massa",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "248-977-9021",
       "cellPhone": "2489779021",
       "email": "amassa@easemortgage.com",
       "nmlsId": "2150228",
-      "statesLicensed": null,
+      "statesLicensed": "FL, MI",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -34169,19 +34730,46 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "present",
+          "website": "present"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "office",
-          "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 2,
+        "socialMissing": [
+          "linkedin",
+          "facebook"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/266436",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone",
+          "States licensed"
+        ]
       }
     },
     {
@@ -34468,11 +35056,11 @@
       "middleName": null,
       "lastName": "Fleischmann",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "361-548-2259",
       "cellPhone": "3615482259",
       "email": "lfleischmann@easemortgage.com",
       "nmlsId": "212793",
-      "statesLicensed": null,
+      "statesLicensed": "Texas - SML",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -34485,19 +35073,48 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "missing",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "present"
+        },
+        "corePct": 70,
+        "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "office",
           "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 1,
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/192706",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone",
+          "States licensed"
+        ]
       }
     },
     {
@@ -35528,11 +36145,11 @@
       "middleName": null,
       "lastName": "Lima",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "760-405-1759",
       "cellPhone": "+1 (760) 405-1759",
       "email": "alicial@easemortgage.com",
       "nmlsId": "2088265",
-      "statesLicensed": null,
+      "statesLicensed": "IL, VA",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -35545,19 +36162,46 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "present",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "present"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "office",
-          "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 2,
+        "socialMissing": [
+          "facebook",
+          "instagram"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/926018",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone",
+          "States licensed"
+        ]
       }
     },
     {
@@ -35801,11 +36445,11 @@
       "middleName": null,
       "lastName": "Smith",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "316-992-5005",
       "cellPhone": "+1 (316) 992-5005",
       "email": "Alyssas@easemortgage.com",
       "nmlsId": "2568615",
-      "statesLicensed": null,
+      "statesLicensed": "CO, KS",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -35818,19 +36462,45 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "present",
+          "facebook": "present",
+          "instagram": "missing",
+          "website": "present"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "office",
-          "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 3,
+        "socialMissing": [
+          "instagram"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1156369",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone",
+          "States licensed"
+        ]
       }
     },
     {
@@ -37734,11 +38404,11 @@
       "middleName": null,
       "lastName": "Amran",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "248-997-4919",
       "cellPhone": "+1 (313) 707-2284",
       "email": "alamran@easemortgage.com",
       "nmlsId": "2538254",
-      "statesLicensed": null,
+      "statesLicensed": "AK, AZ, CO, FL, MI, NC, PA, TN, VA",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -37751,19 +38421,46 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "present",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "present"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "office",
-          "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 2,
+        "socialMissing": [
+          "facebook",
+          "instagram"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1134151",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone",
+          "States licensed"
+        ]
       }
     },
     {
@@ -38900,11 +39597,11 @@
       "middleName": null,
       "lastName": "Bringardner",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "248-790-7019",
       "cellPhone": "2487907019",
       "email": "adamb@easemortgage.com",
       "nmlsId": "1037318",
-      "statesLicensed": null,
+      "statesLicensed": "AZ, MI",
       "stateLicenseIds": null,
       "receiveRateSheets": true,
       "title": null,
@@ -38917,19 +39614,45 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 50,
-        "corePresent": 5,
+        "status": {
+          "name": "present",
+          "title": "missing",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "present",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "present",
+          "instagram": "present",
+          "website": "present"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
           "title",
-          "office",
-          "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 3,
+        "socialMissing": [
+          "linkedin"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/196365",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone",
+          "States licensed"
+        ]
       }
     },
     {
@@ -61036,20 +61759,59 @@
         ]
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
-          "office",
-          "retr_profile"
+          "office"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
       },
       "localOnlyFields": [
         "stateLicenseIds"
-      ]
+      ],
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "CA, FL, TX",
+          "workbook": "FL",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/347683",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
+      }
     },
     {
       "id": 1042,
@@ -61159,17 +61921,54 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "present",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "present"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "office",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "conflict": [
+          "states"
+        ],
+        "socialPresent": 2,
+        "socialMissing": [
+          "facebook",
+          "instagram"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "CA",
+          "workbook": "California - DFPI",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/118990",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -61200,20 +61999,48 @@
         ]
       },
       "completeness": {
-        "corePct": 80,
-        "corePresent": 8,
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 90,
+        "corePresent": 9,
         "coreApplicable": 10,
         "missing": [
-          "office",
-          "retr_profile"
+          "office"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
       },
       "localOnlyFields": [
         "stateLicenseIds"
-      ]
+      ],
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1421806",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
+      }
     },
     {
       "id": 1045,
@@ -61279,18 +62106,45 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 60,
-        "corePresent": 6,
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "missing",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "present",
+          "website": "missing"
+        },
+        "corePct": 70,
+        "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "office",
           "states",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
         "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 1,
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "website"
+        ]
+      },
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/162450",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -61318,17 +62172,55 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "present",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "office",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "conflict": [
+          "states"
+        ],
+        "socialPresent": 1,
+        "socialMissing": [
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "CA, ME, OH",
+          "workbook": "ME, OH",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/12477",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -61359,20 +62251,48 @@
         ]
       },
       "completeness": {
-        "corePct": 80,
-        "corePresent": 8,
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 90,
+        "corePresent": 9,
         "coreApplicable": 10,
         "missing": [
-          "office",
-          "retr_profile"
+          "office"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
       },
       "localOnlyFields": [
         "stateLicenseIds"
-      ]
+      ],
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1391126",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
+      }
     },
     {
       "id": 1049,
@@ -61399,17 +62319,56 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "office",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "TX",
+          "workbook": "South Carolina-DCA; Texas - SML",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1410524",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -61437,17 +62396,56 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "office",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "CA",
+          "workbook": "California - DFPI",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1390919",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -61555,17 +62553,56 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "office",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "MO, TX",
+          "workbook": "MO",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1437936",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -61576,7 +62613,7 @@
       "middleName": null,
       "lastName": "Meir",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "818-266-4946",
       "cellPhone": "(818) 266-4946",
       "email": "dmeir3@theonebrokerage.com",
       "nmlsId": "253011",
@@ -61593,17 +62630,57 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "corePct": 70,
-        "corePresent": 7,
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 80,
+        "corePresent": 8,
         "coreApplicable": 10,
         "missing": [
-          "office",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "CA, OH",
+          "workbook": "OH",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1057294",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone"
+        ]
       }
     },
     {
@@ -61631,17 +62708,56 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "missing",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "office",
-          "state_ids",
-          "retr_profile"
+          "state_ids"
         ],
-        "conflict": [],
+        "conflict": [
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
+      },
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "CA",
+          "workbook": "California - DRE",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1391769",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
       }
     },
     {
@@ -61721,7 +62837,7 @@
       "middleName": null,
       "lastName": "Van Swol",
       "suffix": null,
-      "officePhone": null,
+      "officePhone": "800-555-2098",
       "cellPhone": "(616) 259-0244",
       "email": "eric@theonebrokerage.com",
       "nmlsId": "1531612",
@@ -61741,20 +62857,56 @@
         ]
       },
       "completeness": {
-        "corePct": 80,
-        "corePresent": 8,
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "present",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "present",
+          "facebook": "present",
+          "instagram": "missing",
+          "website": "present"
+        },
+        "corePct": 90,
+        "corePresent": 9,
         "coreApplicable": 10,
-        "missing": [
-          "office",
-          "retr_profile"
+        "missing": [],
+        "conflict": [
+          "states"
         ],
-        "conflict": [],
-        "socialPresent": 0,
-        "na": []
+        "socialPresent": 3,
+        "socialMissing": [
+          "instagram"
+        ]
       },
       "localOnlyFields": [
         "stateLicenseIds"
-      ]
+      ],
+      "conflicts": [
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "AZ, CA, CO, IL, IN, MI, TN, TX",
+          "workbook": "AZ, CO, IL, MI, TN",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/265196",
+        "matchedBy": "NMLS ID",
+        "filledPublic": [
+          "Office phone"
+        ]
+      }
     },
     {
       "id": 1057,
@@ -62197,20 +63349,48 @@
         ]
       },
       "completeness": {
-        "corePct": 80,
-        "corePresent": 8,
+        "status": {
+          "name": "present",
+          "title": "present",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "present",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 90,
+        "corePresent": 9,
         "coreApplicable": 10,
         "missing": [
-          "office",
-          "retr_profile"
+          "office"
         ],
         "conflict": [],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
       },
       "localOnlyFields": [
         "stateLicenseIds"
-      ]
+      ],
+      "conflicts": [],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/965292",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
+      }
     },
     {
       "id": 1065,
@@ -62240,20 +63420,68 @@
         ]
       },
       "completeness": {
-        "corePct": 80,
-        "corePresent": 8,
+        "status": {
+          "name": "present",
+          "title": "conflict",
+          "nmls_id": "present",
+          "email": "present",
+          "cell": "present",
+          "office": "missing",
+          "states": "conflict",
+          "state_ids": "present",
+          "retr_profile": "present",
+          "prod_3mo": "present",
+          "linkedin": "missing",
+          "facebook": "missing",
+          "instagram": "missing",
+          "website": "missing"
+        },
+        "corePct": 70,
+        "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
-          "office",
-          "retr_profile"
+          "office"
         ],
-        "conflict": [],
+        "conflict": [
+          "title",
+          "states"
+        ],
         "socialPresent": 0,
-        "na": []
+        "socialMissing": [
+          "linkedin",
+          "facebook",
+          "instagram",
+          "website"
+        ]
       },
       "localOnlyFields": [
         "stateLicenseIds"
-      ]
+      ],
+      "conflicts": [
+        {
+          "field": "title",
+          "label": "Title",
+          "current": "Independent LO",
+          "workbook": "BRANCH MANAGER",
+          "source": "retr-card",
+          "sensitive": false
+        },
+        {
+          "field": "statesLicensed",
+          "label": "States licensed",
+          "current": "AL, CA, CO, FL, GA, LA, NH, WA, WY",
+          "workbook": "AL, CO, FL, GA, LA, NH, WA, WY",
+          "source": "retr-card",
+          "sensitive": false
+        }
+      ],
+      "retrCard": {
+        "source": "RETR contact card",
+        "capturedAt": "2026-12-02T15:40-05:00",
+        "retrProfile": "https://retr.app/LoanOfficer/Profile/1394775",
+        "matchedBy": "NMLS ID",
+        "filledPublic": []
+      }
     },
     {
       "id": 1066,
