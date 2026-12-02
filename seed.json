@@ -1199,7 +1199,7 @@
       "brokerId": "2436394",
       "sheetName": "The Living Mortgage Group, LLC",
       "onList": true,
-      "ae": "Jim Janczy",
+      "ae": "Ashley Dugan",
       "engine": null,
       "sheetEngine": null,
       "loStates": [
@@ -2022,9 +2022,9 @@
             "conflict": 9
           },
           "cell": {
-            "present": 23,
+            "present": 20,
             "missing": 30,
-            "conflict": 0
+            "conflict": 3
           },
           "office": {
             "present": 43,
@@ -18849,22 +18849,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -18873,7 +18857,7 @@
         ],
         "conflict": [],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -18889,25 +18873,7 @@
         "cellPhone",
         "personalEmail",
         "social"
-      ],
-      "personalEmail": null,
-      "conflicts": [],
-      "_values": {
-        "name": "Alyssa Liedke",
-        "title": null,
-        "nmls_id": "1131185",
-        "email": "aliedke@affinityhomelending.com",
-        "cell": "770-597-4762",
-        "office": "7705974762",
-        "states": "GA",
-        "state_ids": "GA:67025",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/170332",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/alyssa-liedke-104a5b11",
-        "facebook": "https://www.facebook.com/mymortgagelenderalyssa/",
-        "instagram": "https://www.instagram.com/alyssa_liedke_mortgage",
-        "website": "https://www.alyssaliedkemortgage.com/"
-      }
+      ]
     },
     {
       "id": 213,
@@ -18934,22 +18900,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -18958,7 +18908,7 @@
         ],
         "conflict": [],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -18973,24 +18923,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Amy Bell",
-        "title": null,
-        "nmls_id": "1284511",
-        "email": "abell@affinityhomelending.com",
-        "cell": "404-402-6479",
-        "office": "4044026479",
-        "states": "AL, FL, GA, SC, TN, VA",
-        "state_ids": "AL:71670; FL:LO56766; GA:45672; SC:None; TN:1284511; VA:MLO-50053VA",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/16561",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/amy-bell-ba414685/",
-        "facebook": "https://www.facebook.com/amy.m.bell.7",
-        "instagram": "https://www.instagram.com/amybellmg/",
-        "website": "https://blink.mortgage/app/signup/p/affinityhomelendingllc/amybell"
-      }
+      ]
     },
     {
       "id": 214,
@@ -19017,22 +18950,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -19042,11 +18959,7 @@
         ],
         "conflict": [],
         "socialPresent": 1,
-        "socialMissing": [
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19060,24 +18973,7 @@
       },
       "localOnlyFields": [
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Ana Hodge",
-        "title": null,
-        "nmls_id": "2631515",
-        "email": "ahodge@affinityhomelending.com",
-        "cell": null,
-        "office": "(770) 298-2226",
-        "states": "GA",
-        "state_ids": "GA:2631515",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/1220450",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/anahodge",
-        "facebook": null,
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 215,
@@ -19104,22 +19000,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -19128,7 +19008,7 @@
         ],
         "conflict": [],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19143,24 +19023,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Anny Johnson",
-        "title": null,
-        "nmls_id": "107093",
-        "email": "ajohnson@affinityhomelending.com",
-        "cell": "360-815-3916",
-        "office": "(360) 815-3916",
-        "states": "AZ, CA, TX, WA",
-        "state_ids": "AZ:LO-1038448; TX:None",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/207739",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/theannyjohnson/",
-        "facebook": "https://www.facebook.com/theannyjohnson",
-        "instagram": "https://www.instagram.com/theannyjohnson",
-        "website": "https://annyjohnson.my1003app.com/register"
-      }
+      ]
     },
     {
       "id": 216,
@@ -19307,22 +19170,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "present",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -19331,11 +19178,7 @@
         ],
         "conflict": [],
         "socialPresent": 1,
-        "socialMissing": [
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19343,30 +19186,15 @@
         "retrProfile": "https://retr.app/LoanOfficer/Profile/410609",
         "employer": "Affinity Home Lending LLC",
         "matchedBy": "NMLS ID",
-        "filledPublic": [],
+        "filledPublic": [
+          "Title"
+        ],
         "flags": [],
         "notes": null
       },
       "localOnlyFields": [
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Barry Carter",
-        "title": "BRANCH MANAGER",
-        "nmls_id": "2464390",
-        "email": "bcarter@affinityhomelending.com",
-        "cell": null,
-        "office": "4045022861",
-        "states": "FL, GA",
-        "state_ids": "FL:LO138963; GA:2464390",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/410609",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/barrypcarter",
-        "facebook": null,
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 220,
@@ -19403,22 +19231,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -19429,7 +19241,7 @@
           "email"
         ],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19455,23 +19267,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "Brandi Braley",
-        "title": null,
-        "nmls_id": "1562598",
-        "email": "bbraley@affinityhomelending.com",
-        "cell": "360-389-6361",
-        "office": "(360) 389-6361",
-        "states": "AZ, WA",
-        "state_ids": "AZ:LO-1038959",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/355735",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/brandi-braley-430417130/",
-        "facebook": "https://www.facebook.com/brandibraleymortgage/",
-        "instagram": "https://www.instagram.com/brandi.braley/",
-        "website": "https://www.neighborhoodmortgage.net"
-      }
+      ]
     },
     {
       "id": 221,
@@ -19508,22 +19304,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -19534,9 +19314,7 @@
           "email"
         ],
         "socialPresent": 3,
-        "socialMissing": [
-          "facebook"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19562,23 +19340,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "Chelsea Taylor",
-        "title": null,
-        "nmls_id": "2318584",
-        "email": "ctaylor@affinityhomelending.com",
-        "cell": "678-836-7560",
-        "office": "6788367560",
-        "states": "GA",
-        "state_ids": "GA:2318584",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/225399",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/loanswithchelsea",
-        "facebook": null,
-        "instagram": "https://www.instagram.com/loanswithchelsea",
-        "website": "https://cp.mortgage/"
-      }
+      ]
     },
     {
       "id": 222,
@@ -19615,33 +19377,18 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
-        "corePct": 80,
-        "corePresent": 8,
+        "corePct": 70,
+        "corePresent": 7,
         "coreApplicable": 10,
         "missing": [
           "title"
         ],
         "conflict": [
+          "cell",
           "office"
         ],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19662,23 +19409,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "Dennis Stuntz",
-        "title": null,
-        "nmls_id": "938868",
-        "email": "dstuntz@affinityhomelending.com",
-        "cell": "404-418-7542",
-        "office": "(770) 354-6463",
-        "states": "AL, CA, GA, NC, OH, SC, TN, TX, VA",
-        "state_ids": "AL:71197; GA:41890; NC:I-184128; SC:None; TN:938868; TX:None; VA:MLO-50573VA",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/5183",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/dj-stuntz-8581108/",
-        "facebook": "https://www.facebook.com/djstuntzlending",
-        "instagram": "https://www.instagram.com/djstuntzaffinitymortgages/",
-        "website": "https://www.affinityhomelending.com"
-      }
+      ]
     },
     {
       "id": 223,
@@ -19786,22 +19517,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -19810,9 +19525,7 @@
         ],
         "conflict": [],
         "socialPresent": 3,
-        "socialMissing": [
-          "facebook"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19833,24 +19546,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Erik Waterman",
-        "title": null,
-        "nmls_id": "158339",
-        "email": "ewaterman@affinityhomelending.com",
-        "cell": "678-463-5409",
-        "office": "6784635409",
-        "states": "AL, CA, CO, FL, GA, MS, SC, TN",
-        "state_ids": "AL:88482; CO:100535517; FL:LO60328; GA:27136; MS:158339; SC:None; TN:158339",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/153715",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/erikjwaterman",
-        "facebook": null,
-        "instagram": "https://www.instagram.com/mariettahomeloans",
-        "website": "https://www.MariettaHomeLoans.com"
-      }
+      ]
     },
     {
       "id": 226,
@@ -19877,22 +19573,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -19901,7 +19581,7 @@
         ],
         "conflict": [],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -19916,24 +19596,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Garrett Potz",
-        "title": null,
-        "nmls_id": "631592",
-        "email": "gpotz@affinityhomelending.com",
-        "cell": "770-401-1759",
-        "office": "7704011759",
-        "states": "AL, FL, GA, SC, TN",
-        "state_ids": "AL:80862; FL:LO87287; GA:63407; SC:None; TN:631592",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/161783",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/garrettpotz/",
-        "facebook": "https://www.facebook.com/garrettpotz/",
-        "instagram": "https://www.instagram.com/garrettpotz/",
-        "website": "https://www.garrettpotz.com/"
-      }
+      ]
     },
     {
       "id": 227,
@@ -19960,22 +19623,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -19984,12 +19631,7 @@
         ],
         "conflict": [],
         "socialPresent": 0,
-        "socialMissing": [
-          "linkedin",
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20009,24 +19651,7 @@
       },
       "localOnlyFields": [
         "cellPhone"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "George Warren",
-        "title": null,
-        "nmls_id": "2139260",
-        "email": "gwarren@affinityhomelending.com",
-        "cell": "404-732-8091",
-        "office": "(404) 732-8091",
-        "states": "GA",
-        "state_ids": "GA:2139260",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/218904",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": null,
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 228,
@@ -20093,22 +19718,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -20118,12 +19727,7 @@
         ],
         "conflict": [],
         "socialPresent": 0,
-        "socialMissing": [
-          "linkedin",
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20140,23 +19744,6 @@
           }
         ],
         "notes": "No Contact Info button on profile"
-      },
-      "conflicts": [],
-      "_values": {
-        "name": "Hani Mahmoud",
-        "title": null,
-        "nmls_id": "2227151",
-        "email": "hmahmoud@affinityhomelending.com",
-        "cell": null,
-        "office": "6786656622",
-        "states": "GA",
-        "state_ids": "GA:2227151",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/223412",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": null,
-        "instagram": null,
-        "website": null
       }
     },
     {
@@ -20272,22 +19859,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "present"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -20298,10 +19869,7 @@
           "office"
         ],
         "socialPresent": 2,
-        "socialMissing": [
-          "facebook",
-          "instagram"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20322,23 +19890,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "Jason Stuntz",
-        "title": null,
-        "nmls_id": "1246235",
-        "email": "jstuntz@affinityhomelending.com",
-        "cell": "850-213-2984",
-        "office": "7702569533",
-        "states": "FL, GA",
-        "state_ids": "FL:LO30086; GA:46422",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/157436",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/jason-stuntz-37682b",
-        "facebook": null,
-        "instagram": null,
-        "website": "https://www.affinityhomelending.com/"
-      }
+      ]
     },
     {
       "id": 233,
@@ -20365,22 +19917,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -20389,10 +19925,7 @@
         ],
         "conflict": [],
         "socialPresent": 2,
-        "socialMissing": [
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20407,24 +19940,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Jason Waters",
-        "title": null,
-        "nmls_id": "623984",
-        "email": "jwaters@affinityhomelending.com",
-        "cell": "404-403-8787",
-        "office": "4044038787",
-        "states": "AL, AR, CA, FL, GA, NC, SC, TN, TX, VA",
-        "state_ids": "AL:71167; FL:LO81682; GA:57874; NC:I-196955; SC:None; TN:623984; TX:None; VA:MLO-61743VA",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/171420",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/jason-waters",
-        "facebook": "https://m.facebook.com/100041345331096/photos/1489651459089684/",
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 234,
@@ -20469,36 +19985,19 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "missing",
-          "website": "present"
-        },
-        "corePct": 70,
-        "corePresent": 7,
+        "corePct": 60,
+        "corePresent": 6,
         "coreApplicable": 10,
         "missing": [
           "title"
         ],
         "conflict": [
           "email",
+          "cell",
           "office"
         ],
         "socialPresent": 3,
-        "socialMissing": [
-          "instagram"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20530,24 +20029,7 @@
         "cellPhone",
         "personalEmail",
         "social"
-      ],
-      "personalEmail": null,
-      "_values": {
-        "name": "Jeff Dark",
-        "title": null,
-        "nmls_id": "216212",
-        "email": "jdark@affinityhomelending.com",
-        "cell": "404-310-2701",
-        "office": "7704223275",
-        "states": "AL, FL, GA, NC, SC, TN",
-        "state_ids": "AL:86669; FL:LO100181; GA:216212; NC:I-214995; SC:None; TN:216212",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/218825",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/jeff-dark-690713b/",
-        "facebook": "https://www.facebook.com/JeffDarkMortgages/",
-        "instagram": null,
-        "website": "https://www.jeffdark.com/"
-      }
+      ]
     },
     {
       "id": 235,
@@ -20584,22 +20066,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -20610,12 +20076,7 @@
           "email"
         ],
         "socialPresent": 0,
-        "socialMissing": [
-          "linkedin",
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20640,23 +20101,7 @@
       },
       "localOnlyFields": [
         "cellPhone"
-      ],
-      "_values": {
-        "name": "Jeff Waters",
-        "title": null,
-        "nmls_id": "1955081",
-        "email": "jeff.waters@affinityhomelending.com",
-        "cell": "678-983-7981",
-        "office": "6789837981",
-        "states": "GA",
-        "state_ids": "GA:70942",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/223736",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": null,
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 236,
@@ -20741,22 +20186,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
@@ -20768,7 +20197,7 @@
           "office"
         ],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20799,23 +20228,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "John Sock",
-        "title": null,
-        "nmls_id": "999472",
-        "email": "jsock@affinityhomelending.com",
-        "cell": "586-371-6104",
-        "office": "(586) 854-7719",
-        "states": "MI",
-        "state_ids": "MI:999472",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/263874",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/john-sock-2819b479",
-        "facebook": "https://www.facebook.com/SockMortgage/",
-        "instagram": "https://www.instagram.com/sockmortgage",
-        "website": "https://sockmortgage.com"
-      }
+      ]
     },
     {
       "id": 238,
@@ -20852,22 +20265,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -20878,9 +20275,7 @@
           "office"
         ],
         "socialPresent": 3,
-        "socialMissing": [
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -20921,23 +20316,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "Jotham McCauley",
-        "title": null,
-        "nmls_id": "2633405",
-        "email": "jmccauley@affinityhomelending.com",
-        "cell": "678-667-6407",
-        "office": "(678) 372-3358",
-        "states": "GA,TN",
-        "state_ids": "GA:2633405; TN:2633405",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/261212",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/kristen-maddox-8b8b8b84/",
-        "facebook": "https://www.facebook.com/kristen.wojick.9/",
-        "instagram": "https://www.instagram.com/kristen_maddox927/",
-        "website": null
-      }
+      ]
     },
     {
       "id": 239,
@@ -20964,22 +20343,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -20989,10 +20352,7 @@
         ],
         "conflict": [],
         "socialPresent": 2,
-        "socialMissing": [
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21006,24 +20366,7 @@
       },
       "localOnlyFields": [
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Justin Mobley",
-        "title": null,
-        "nmls_id": "1997178",
-        "email": "jmobley@affinityhomelending.com",
-        "cell": null,
-        "office": "(770) 312-0780",
-        "states": "FL, GA",
-        "state_ids": "FL:None; GA:1997178",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/910001",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/justin-mobley-6482254b",
-        "facebook": "https://m.facebook.com/people/Justin-Mobley-Affinity-Home-Lending/61551236605618/",
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 240,
@@ -21060,22 +20403,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
@@ -21087,11 +20414,7 @@
           "office"
         ],
         "socialPresent": 1,
-        "socialMissing": [
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21121,23 +20444,7 @@
       },
       "localOnlyFields": [
         "social"
-      ],
-      "_values": {
-        "name": "Katherine Waters",
-        "title": null,
-        "nmls_id": "1320976",
-        "email": "kwaters@affinityhomelending.com",
-        "cell": null,
-        "office": "7708519660",
-        "states": "GA",
-        "state_ids": "GA:55444",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/224116",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/kate-swanson-656703185",
-        "facebook": null,
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 241,
@@ -21175,22 +20482,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "missing",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
@@ -21202,9 +20493,7 @@
           "email"
         ],
         "socialPresent": 3,
-        "socialMissing": [
-          "linkedin"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21235,23 +20524,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "Kenda Moreno (Ormond)",
-        "title": null,
-        "nmls_id": "1287929",
-        "email": "kmoreno@affinityhomelending.com",
-        "cell": "360-930-1812",
-        "office": "(360) 930-1812",
-        "states": "WA",
-        "state_ids": null,
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/356818",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": "https://www.facebook.com/homegirlsforyou/",
-        "instagram": "https://www.instagram.com/homegirls4u",
-        "website": "https://www.rpm-mtg.com/lo/kmoreno/"
-      }
+      ]
     },
     {
       "id": 242,
@@ -21288,22 +20561,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -21314,12 +20571,7 @@
           "email"
         ],
         "socialPresent": 0,
-        "socialMissing": [
-          "linkedin",
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21339,23 +20591,7 @@
       },
       "localOnlyFields": [
         "cellPhone"
-      ],
-      "_values": {
-        "name": "Kevin Bell",
-        "title": null,
-        "nmls_id": "2305957",
-        "email": "kbell@affinityhomelending.com",
-        "cell": "770-364-6667",
-        "office": "(770) 364-6667",
-        "states": "GA",
-        "state_ids": "GA:2305957",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/989238",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": null,
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 243,
@@ -21400,36 +20636,19 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "present",
-          "website": "present"
-        },
-        "corePct": 70,
-        "corePresent": 7,
+        "corePct": 60,
+        "corePresent": 6,
         "coreApplicable": 10,
         "missing": [
           "title"
         ],
         "conflict": [
           "email",
+          "cell",
           "office"
         ],
         "socialPresent": 3,
-        "socialMissing": [
-          "facebook"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21460,23 +20679,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "Kristopher Thurman",
-        "title": null,
-        "nmls_id": "1670173",
-        "email": "kthurman@affinityhomelending.com",
-        "cell": "954-614-6214",
-        "office": "(404) 536-4212",
-        "states": "AL, FL, GA, LA",
-        "state_ids": "AL:1670173; FL:LO54093; GA:62318; LA:None",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/153189",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/kris-thurman-85085a161",
-        "facebook": null,
-        "instagram": "https://www.instagram.com/kristopherthurmanmortgage",
-        "website": "https://www.kristhrman.com"
-      }
+      ]
     },
     {
       "id": 244,
@@ -21543,22 +20746,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -21568,12 +20755,7 @@
         ],
         "conflict": [],
         "socialPresent": 0,
-        "socialMissing": [
-          "linkedin",
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21590,23 +20772,6 @@
           }
         ],
         "notes": "No Contact Info button on profile"
-      },
-      "conflicts": [],
-      "_values": {
-        "name": "Landon Duke",
-        "title": null,
-        "nmls_id": "2825765",
-        "email": "Lduke@affinityhomelending.com",
-        "cell": null,
-        "office": "(229) 343-0729",
-        "states": "FL, GA",
-        "state_ids": "FL:LO149113; GA:2825765",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/1417982",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": null,
-        "instagram": null,
-        "website": null
       }
     },
     {
@@ -21714,22 +20879,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "present"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -21739,10 +20888,7 @@
         ],
         "conflict": [],
         "socialPresent": 2,
-        "socialMissing": [
-          "facebook",
-          "instagram"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21757,25 +20903,7 @@
       "localOnlyFields": [
         "personalEmail",
         "social"
-      ],
-      "personalEmail": null,
-      "conflicts": [],
-      "_values": {
-        "name": "Louis Burdulis",
-        "title": null,
-        "nmls_id": "268293",
-        "email": "lburdulis@affinityhomelending.com",
-        "cell": null,
-        "office": "4044187543",
-        "states": "GA, OK, TX, WA",
-        "state_ids": "GA:42085; OK:MLO34676; TX:None",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/220965",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/louisb",
-        "facebook": null,
-        "instagram": null,
-        "website": "https://www.affinityhomelending.com"
-      }
+      ]
     },
     {
       "id": 249,
@@ -21878,22 +21006,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "missing",
-          "website": "present"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -21902,9 +21014,7 @@
         ],
         "conflict": [],
         "socialPresent": 3,
-        "socialMissing": [
-          "instagram"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -21919,24 +21029,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Matthew Burke",
-        "title": null,
-        "nmls_id": "658818",
-        "email": "mburke@affinityhomelending.com",
-        "cell": "404-434-1425",
-        "office": "4044341425",
-        "states": "AL, FL, GA, SC, TN",
-        "state_ids": "AL:86255; FL:LO94118; GA:63394; SC:None; TN:658818",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/28875",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/matt-burke-6a7b8a55/",
-        "facebook": "https://www.facebook.com/MattBurkeTeam",
-        "instagram": null,
-        "website": "https://www.banksouthmortgage.com/mburke"
-      }
+      ]
     },
     {
       "id": 252,
@@ -22017,22 +21110,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "missing",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
@@ -22044,7 +21121,7 @@
           "office"
         ],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -22066,23 +21143,7 @@
         "cellPhone",
         "social",
         "stateLicenseIds"
-      ],
-      "_values": {
-        "name": "Molly Schumacher",
-        "title": null,
-        "nmls_id": "2115865",
-        "email": "mschumacher@affinityhomelending.com",
-        "cell": "425-293-7610",
-        "office": "(425) 293-7610",
-        "states": "WA",
-        "state_ids": "MLO-2115865",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/356951",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/molly-schumacher-840570157/",
-        "facebook": "https://www.facebook.com/MsMollyMortgageLoans",
-        "instagram": "https://www.instagram.com/ms.mortgageloanmolly",
-        "website": "https://www.newamericanfunding.com/mortgage-loans/mollySchumacher"
-      }
+      ]
     },
     {
       "id": 254,
@@ -22149,22 +21210,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "present",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 90,
         "corePresent": 9,
         "coreApplicable": 10,
@@ -22173,7 +21218,7 @@
         ],
         "conflict": [],
         "socialPresent": 4,
-        "socialMissing": []
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -22188,24 +21233,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Noah Sampson",
-        "title": null,
-        "nmls_id": "2493237",
-        "email": "nsampson@affinityhomelending.com",
-        "cell": "678-368-6602",
-        "office": "(678)368-6602",
-        "states": "AL, FL, GA",
-        "state_ids": "AL:2493237; FL:LO130964; GA:2493237",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/1144618",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/noah-sampson-436343297",
-        "facebook": "https://hi-in.facebook.com/noah.e.sampson",
-        "instagram": "https://www.instagram.com/neighbor_noah",
-        "website": "https://www.fairway.com/lo/noah-sampson-2493237"
-      }
+      ]
     },
     {
       "id": 256,
@@ -22232,22 +21260,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -22257,12 +21269,7 @@
         ],
         "conflict": [],
         "socialPresent": 0,
-        "socialMissing": [
-          "linkedin",
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -22279,23 +21286,6 @@
           }
         ],
         "notes": "No Contact Info button on profile"
-      },
-      "conflicts": [],
-      "_values": {
-        "name": "Pepper Helms",
-        "title": null,
-        "nmls_id": "2646471",
-        "email": "phelms@affinityhomelending.com",
-        "cell": null,
-        "office": "(404) 234-8476",
-        "states": "GA",
-        "state_ids": "GA:2646471",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/1345543",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": null,
-        "instagram": null,
-        "website": null
       }
     },
     {
@@ -22405,22 +21395,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -22430,11 +21404,7 @@
         ],
         "conflict": [],
         "socialPresent": 1,
-        "socialMissing": [
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -22448,24 +21418,7 @@
       },
       "localOnlyFields": [
         "social"
-      ],
-      "conflicts": [],
-      "_values": {
-        "name": "Scott Stepaniak",
-        "title": null,
-        "nmls_id": "2537080",
-        "email": "sstepaniak@affinityhomelending.com",
-        "cell": null,
-        "office": "5868766176",
-        "states": "MI",
-        "state_ids": "MI:2537080",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/1144911",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/scott-stepaniak-a7a37a15",
-        "facebook": null,
-        "instagram": null,
-        "website": null
-      }
+      ]
     },
     {
       "id": 260,
@@ -22574,22 +21527,6 @@
         "matchedBy": "NMLS ID + name"
       },
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "missing",
-          "office": "present",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "missing",
-          "facebook": "missing",
-          "instagram": "missing",
-          "website": "missing"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -22599,12 +21536,7 @@
         ],
         "conflict": [],
         "socialPresent": 0,
-        "socialMissing": [
-          "linkedin",
-          "facebook",
-          "instagram",
-          "website"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -22615,23 +21547,6 @@
         "filledPublic": [],
         "flags": [],
         "notes": "No Contact Info button on profile; nothing captured"
-      },
-      "conflicts": [],
-      "_values": {
-        "name": "Todd Covington",
-        "title": null,
-        "nmls_id": "266237",
-        "email": "tcovington@affinityhomelending.com",
-        "cell": null,
-        "office": "4044442602",
-        "states": "GA",
-        "state_ids": "GA:45141",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/221205",
-        "prod_3mo": 0,
-        "linkedin": null,
-        "facebook": null,
-        "instagram": null,
-        "website": null
       }
     },
     {
@@ -22677,22 +21592,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "conflict",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 70,
         "corePresent": 7,
         "coreApplicable": 10,
@@ -22704,9 +21603,7 @@
           "office"
         ],
         "socialPresent": 3,
-        "socialMissing": [
-          "facebook"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -22738,24 +21635,7 @@
         "cellPhone",
         "personalEmail",
         "social"
-      ],
-      "personalEmail": null,
-      "_values": {
-        "name": "Troy Reichert",
-        "title": null,
-        "nmls_id": "1087905",
-        "email": "treichert@affinityhomelending.com",
-        "cell": "719-205-0413",
-        "office": "(719) 205-0413",
-        "states": "CO, FL, VA",
-        "state_ids": "CO:100046678; FL:LO98549; VA:MLO-69717VA",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/122768",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/troy-reichert-67606b5",
-        "facebook": null,
-        "instagram": "https://www.instagram.com/trmt_2020",
-        "website": "https://www.reichertmortgage.com"
-      }
+      ]
     },
     {
       "id": 264,
@@ -22792,22 +21672,6 @@
         }
       ],
       "completeness": {
-        "status": {
-          "name": "present",
-          "title": "missing",
-          "nmls_id": "present",
-          "email": "present",
-          "cell": "present",
-          "office": "conflict",
-          "states": "present",
-          "state_ids": "present",
-          "retr_profile": "present",
-          "prod_3mo": "present",
-          "linkedin": "present",
-          "facebook": "missing",
-          "instagram": "present",
-          "website": "present"
-        },
         "corePct": 80,
         "corePresent": 8,
         "coreApplicable": 10,
@@ -22818,9 +21682,7 @@
           "office"
         ],
         "socialPresent": 3,
-        "socialMissing": [
-          "facebook"
-        ]
+        "na": []
       },
       "retrCard": {
         "source": "RETR contact card",
@@ -22841,23 +21703,7 @@
       "localOnlyFields": [
         "cellPhone",
         "social"
-      ],
-      "_values": {
-        "name": "William Bush",
-        "title": null,
-        "nmls_id": "1410602",
-        "email": "wbush@affinityhomelending.com",
-        "cell": "214-673-5395",
-        "office": "(214) 673-5395",
-        "states": "GA, TX",
-        "state_ids": "GA:70948; TX:None",
-        "retr_profile": "https://retr.app/LoanOfficer/Profile/194828",
-        "prod_3mo": 0,
-        "linkedin": "https://www.linkedin.com/in/will-bush-04166417/",
-        "facebook": null,
-        "instagram": "https://www.instagram.com/willbush32",
-        "website": "https://citi.com/willbush"
-      }
+      ]
     },
     {
       "id": 265,

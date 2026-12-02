@@ -1047,8 +1047,8 @@
                 const nconf = b ? ((w.conflicts || []).length + ((b.completeness && b.completeness.loWithConflicts) || 0)) : 0;
                 const name = a.listName || a.sheetName || "";
                 const states = a.loStates || [];
-                const aeShown = a.ae || (b && b.ae) || "Unassigned";
-                const aeDiff = b && a.ae && b.ae && b.ae !== a.ae && b.ae !== "Unassigned";
+                const aeShown = (b && b.ae) || a.ae || "Unassigned";
+                const aeDiff = false;
                 return `<tr class="${b ? "clickable" : ""}" ${b ? `data-nmls="${esc(b.companyNmls)}"` : ""}>
                   <td class="shop-cell">${b ? `<a href="#/broker/${esc(b.companyNmls)}">${esc(name)}</a>` : esc(name)}
                     <span class="sub">${b ? "NMLS " + esc(b.companyNmls) : "No detail sheet"}${a.listName && a.sheetName && a.sheetName !== a.listName ? " · sheet “" + esc(a.sheetName) + "”" : ""}${a.onList === false ? " · not on the List of Brokers" : ""}${w.newShop ? " · new from workbook" : ""}</span></td>
