@@ -48,6 +48,13 @@
       ["workbook", "completeness", "pricingEngine", "dataSources", "flags", "contactCount", "shopCompPct", "uwFee", "feesSentDate", "mortgageeSentDate", "estimateCdDate", "estCdReceivedDate", "branchLicensingSentDate", "address", "companyPhone", "primaryContactName", "primaryContactEmail", "primaryContactPhone", "initialApprovalDate", "statusNote"].forEach(k => {
         if (Object.prototype.hasOwnProperty.call(sb, k)) b[k] = clone(sb[k]);
       });
+      // Brock Dec 2, 2026 decisions: Silver Star is Approved (needs info); Living Mortgage AE stays Ashley.
+      if (sb.companyNmls === "1916128") {
+        b.stage = "approved";
+        if (sb.nextStep) b.nextStep = sb.nextStep;
+        if (sb.nextDueDate) b.nextDueDate = sb.nextDueDate;
+      }
+      if (sb.companyNmls === "2436394") b.ae = "Ashley Dugan";
     });
     const haveC = {};
     s.contacts.forEach(c => { haveC[c.id] = c; });
@@ -341,7 +348,7 @@
         `<div class="funnel-card" data-stage="${id}" data-go-stage="${id}" title="${esc(helps[id] || "")}">
           <div class="k">${esc(stageLabel(id))}</div>
           <div class="n">${c[id] || 0}</div>
-          <div class="h">${id === "approved" ? "Seeded from the approved list" : (id === "prospect" && c[id] ? "Workbook sheet, not on the approved list" : "None seeded")}</div>
+          <div class="h">${id === "approved" ? "Seeded from the approved list" : "None seeded"}</div>
         </div>`
       ).join("") + `</div>`;
   }
