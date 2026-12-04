@@ -10,7 +10,7 @@
     if (!seed || !Array.isArray(seed.brokers)) return s;
     const by = {};
     seed.brokers.forEach(b => { by[b.companyNmls] = b; });
-    const fields = ["volumeLicensed3mo","volumeStateTotal3mo","volumeBackedOut3mo","loansLicensed3mo","loansStateTotal3mo","pctKept","topBackedOut","stateSplit","stateSplitNote","volume3mo","units3mo","volumeYtd","unitsYtd","productionStatus","productionLabel","activeLos","loCountOffice"];
+    const fields = ["volumeLicensed3mo","volumeStateTotal3mo","volumeBackedOut3mo","loansLicensed3mo","loansStateTotal3mo","pctKept","topBackedOut","stateSplit","stateSplitNote","volume3mo","units3mo","volumeYtd","unitsYtd","productionStatus","productionLabel","activeLos","loCountOffice","contactCount","contactCountMarketable","contactCountOutOfFootprint"];
     s.brokers.forEach(b => {
       const src = by[b.companyNmls];
       if (!src) return;
@@ -22,6 +22,8 @@
       if (seed.meta.licensedStatesNote) s.meta.licensedStatesNote = seed.meta.licensedStatesNote;
       if (seed.meta.stateSplitSource) s.meta.stateSplitSource = seed.meta.stateSplitSource;
       if (seed.meta.today) s.meta.today = seed.meta.today;
+      if (seed.meta.footprint) s.meta.footprint = clone(seed.meta.footprint);
+      if (seed.meta.contactCount != null) s.meta.contactCount = seed.meta.contactCount;
     }
     s.brokers.forEach(b => {
       const src = by[b.companyNmls];
@@ -45,7 +47,7 @@
     seed.brokers.forEach(sb => {
       const b = have[sb.companyNmls];
       if (!b) { s.brokers.push(clone(sb)); newNmls[sb.companyNmls] = true; return; }
-      ["workbook", "completeness", "pricingEngine", "dataSources", "flags", "contactCount", "shopCompPct", "uwFee", "feesSentDate", "mortgageeSentDate", "estimateCdDate", "estCdReceivedDate", "branchLicensingSentDate", "address", "companyPhone", "primaryContactName", "primaryContactEmail", "primaryContactPhone", "initialApprovalDate", "statusNote"].forEach(k => {
+      ["workbook", "completeness", "pricingEngine", "dataSources", "flags", "contactCount", "contactCountMarketable", "contactCountOutOfFootprint", "shopCompPct", "uwFee", "feesSentDate", "mortgageeSentDate", "estimateCdDate", "estCdReceivedDate", "branchLicensingSentDate", "address", "companyPhone", "primaryContactName", "primaryContactEmail", "primaryContactPhone", "initialApprovalDate", "statusNote"].forEach(k => {
         if (Object.prototype.hasOwnProperty.call(sb, k)) b[k] = clone(sb[k]);
       });
       // Brock Dec 2, 2026 decisions: Silver Star is Approved (needs info); Living Mortgage AE stays Ashley.
@@ -61,11 +63,17 @@
     seed.contacts.forEach(sc => {
       const c = haveC[sc.id];
       if (!c) { s.contacts.push(clone(sc)); return; }
-      ["wb", "conflicts", "completeness", "localOnlyFields", "title", "nmlsId", "email", "officePhone", "statesLicensed", "emailDomainFlag", "emailDomainNote"].forEach(k => {
+      ["wb", "conflicts", "completeness", "localOnlyFields", "title", "nmlsId", "email", "officePhone", "statesLicensed", "emailDomainFlag", "emailDomainNote", "footprint", "footprintBasis"].forEach(k => {
         if (Object.prototype.hasOwnProperty.call(sc, k)) c[k] = clone(sc[k]); else if (k === "conflicts" || k === "localOnlyFields") delete c[k];
       });
     });
-    s.meta.contactCount = s.contacts.length;
+    // Public seed omits out-of-footprint LOs. Drop stale saved contacts that are no longer in the seed
+    // so a prior localStorage preview cannot keep marketing them.
+    if (seed.meta && seed.meta.footprint) {
+      const seedIds = new Set(seed.contacts.map(c => String(c.id)));
+      s.contacts = s.contacts.filter(c => seedIds.has(String(c.id)));
+    }
+    s.meta.contactCount = (seed.meta && seed.meta.contactCount != null) ? seed.meta.contactCount : s.contacts.length;
     const nextAct = () => (s.activities.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) || 0) + 1;
     seed.activities.forEach(a => {
       const isNew = newNmls[a.companyNmls];
@@ -275,7 +283,25 @@
       <div class="faint">${miss.length ? "Missing: " + esc(miss.join(", ")) : "Core fields present"}</div></div>`;
   }
   function brokerByNmls(nmls) { return state.brokers.find(b => String(b.companyNmls) === String(nmls)); }
-  function contactsFor(nmls) { return state.contacts.filter(c => String(c.companyNmls) === String(nmls)); }
+  function isOutOfFootprint(c) { return c && c.footprint === "out_of_footprint"; }
+  function marketableContacts(list) { return (list || []).filter(c => !isOutOfFootprint(c)); }
+  function contactsFor(nmls, includeBackedOut) {
+    const list = state.contacts.filter(c => String(c.companyNmls) === String(nmls));
+    if (includeBackedOut) return list;
+    return marketableContacts(list);
+  }
+  function footprintBadge(c) {
+    if (!c || !c.footprint || c.footprint === "in_footprint") return "";
+    if (c.footprint === "out_of_footprint") return ` <span class="pill warn">Out of footprint</span>`;
+    if (c.footprint === "unknown") return ` <span class="pill">License/loan states unknown</span>`;
+    return "";
+  }
+  function footprintNote() {
+    const fp = (state.meta && state.meta.footprint) || {};
+    if (!fp.outOfFootprint && !fp.publicDroppedOutOfFootprint) return "";
+    const n = fp.publicDroppedOutOfFootprint || fp.outOfFootprint;
+    return `<p class="muted">LOs whose entire known book of business is outside GVC’s 27 licensed states are backed out of marketing views (${n} of ${fp.total || "—"} classified). Office or residence state is not used. Unknown license or loan-state data stays in until it is known.</p>`;
+  }
   function activitiesFor(nmls) {
     return state.activities
       .filter(a => String(a.companyNmls) === String(nmls))
@@ -492,7 +518,8 @@
         ${funnelHtml()}
         ${viewChipsHtml()}
         ${filterBar()}
-        <div class="muted" style="margin:-6px 0 8px">${rows.length} of ${state.brokers.length} shops · ${state.meta.contactCount} contacts in the seed</div>
+        <div class="muted" style="margin:-6px 0 8px">${rows.length} of ${state.brokers.length} shops · ${state.meta.contactCount} marketable contacts in the seed</div>
+        ${footprintNote()}
         <div class="table-wrap" data-shot="roster-table">
           <table>
             <thead>
@@ -669,11 +696,15 @@
     }
     const tab = ui.detailTab;
     const rem = openReminder(b);
-    const contacts = contactsFor(b.companyNmls);
+    const isFull = state.meta && state.meta.build === "full-local";
+    const contacts = contactsFor(b.companyNmls, isFull);
+    const marketable = contactsFor(b.companyNmls);
     const acts = activitiesFor(b.companyNmls);
     const rems = remindersFor(b.companyNmls);
     const leaders = leadersFor(b.companyNmls);
-    const offEmail = contacts.filter(c => c.emailDomainFlag);
+    const offEmail = marketable.filter(c => c.emailDomainFlag);
+    const outN = (b.contactCountOutOfFootprint != null) ? b.contactCountOutOfFootprint : contacts.filter(isOutOfFootprint).length;
+    const mktN = (b.contactCountMarketable != null) ? b.contactCountMarketable : marketable.length;
 
     const flagsHtml = (b.flags || []).length
       ? `<div class="flags">${b.flags.map(f => `<div class="flag ${esc(f.severity)}">${esc(f.text)}</div>`).join("")}</div>`
@@ -682,14 +713,15 @@
     let tabHtml = "";
     if (tab === "contacts") {
       tabHtml = `
-        <div class="muted" style="margin-bottom:8px">${contacts.length} business contacts from the approved-list extracts and ${esc(wbLabel())}.
+        <div class="muted" style="margin-bottom:8px">${mktN} marketable contact${mktN === 1 ? "" : "s"} from the approved-list extracts and ${esc(wbLabel())}.
+          ${outN ? `<span class="pill warn">${outN} backed out (out of footprint${isFull ? ", shown below with a flag" : ""})</span>` : ""}
           ${offEmail.length ? `<span class="pill warn">${offEmail.length} flagged email domain${offEmail.length > 1 ? "s" : ""}</span>` : ""}</div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Name</th><th>Title</th><th>NMLS</th><th>Email</th><th>Office</th><th>Cell</th><th>Licensed</th><th>Rate sheets</th><th>Info</th></tr></thead>
             <tbody>
               ${contacts.map(c => `<tr>
-                <td>${esc([c.firstName, c.middleName, c.lastName, c.suffix].filter(Boolean).join(" "))}${c.emailDomainFlag ? ` <span class="pill warn">Off-company email</span>` : ""}${contactWbBadges(c)}</td>
+                <td>${esc([c.firstName, c.middleName, c.lastName, c.suffix].filter(Boolean).join(" "))}${c.emailDomainFlag ? ` <span class="pill warn">Off-company email</span>` : ""}${footprintBadge(c)}${contactWbBadges(c)}</td>
                 <td>${esc(c.title || "—")}</td>
                 <td>${esc(c.nmlsId || "—")}</td>
                 <td>${esc(c.email || "—")}${c.emailDomainNote ? `<div class="faint">${esc(c.emailDomainNote)}</div>` : ""}</td>
@@ -850,7 +882,7 @@
         <div class="kpis">
           ${prodKpi}
           ${hasLicensedKpi(b) ? `<div class="kpi"><div class="k">Total / backed out</div><div class="v">${money(b.volumeBackedOut3mo)}</div><div class="s">backed out of ${moneyFull(b.volumeStateTotal3mo)} total 3 mo</div></div>` : ""}
-          <div class="kpi"><div class="k">Contacts</div><div class="v">${b.contactCount}</div><div class="s">Business contacts on the approved list</div></div>
+          <div class="kpi"><div class="k">Contacts</div><div class="v">${mktN}</div><div class="s">${outN ? mktN + " marketable · " + outN + " backed out of footprint" : "Marketable contacts on the approved list"}</div></div>
           <div class="kpi"><div class="k">Next due</div><div class="v" style="font-size:20px">${rem ? fmtDate(rem.dueDate) : "—"}</div><div class="s ${rem ? dueClass(rem.dueDate) : ""}">${rem ? dueLabel(rem.dueDate) : "No open reminder"}</div></div>
           ${hasLicensedKpi(b) ? "" : `<div class="kpi"><div class="k">Activity</div><div class="v">${acts.length}</div><div class="s">Notes and preview-seeded log rows</div></div>`}
         </div>
