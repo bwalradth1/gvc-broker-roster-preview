@@ -122,40 +122,40 @@
         ]
       },
       "completeness": {
-        "los": 1219,
-        "avgCorePct": 54,
+        "los": 1221,
+        "avgCorePct": 55,
         "fields": {
           "name": {
             "label": "Name",
-            "present": 1219,
+            "present": 1221,
             "missing": 0,
             "conflict": 0,
             "na": 0
           },
           "title": {
             "label": "Title",
-            "present": 466,
+            "present": 468,
             "missing": 743,
             "conflict": 10,
             "na": 0
           },
           "nmls_id": {
             "label": "NMLS ID",
-            "present": 935,
-            "missing": 284,
+            "present": 936,
+            "missing": 285,
             "conflict": 0,
             "na": 0
           },
           "email": {
             "label": "Email",
-            "present": 817,
+            "present": 819,
             "missing": 347,
             "conflict": 55,
             "na": 0
           },
           "cell": {
             "label": "Cell",
-            "present": 694,
+            "present": 696,
             "missing": 497,
             "conflict": 28,
             "na": 0
@@ -163,63 +163,63 @@
           "office": {
             "label": "Office phone",
             "present": 396,
-            "missing": 793,
+            "missing": 795,
             "conflict": 30,
             "na": 0
           },
           "states": {
             "label": "States licensed",
-            "present": 432,
-            "missing": 688,
+            "present": 433,
+            "missing": 689,
             "conflict": 87,
             "na": 12
           },
           "state_ids": {
             "label": "State license IDs",
-            "present": 307,
-            "missing": 899,
+            "present": 308,
+            "missing": 900,
             "conflict": 1,
             "na": 12
           },
           "retr_profile": {
             "label": "RETR profile link",
             "present": 317,
-            "missing": 902,
+            "missing": 904,
             "conflict": 0,
             "na": 0
           },
           "prod_3mo": {
             "label": "Production 3 mo",
             "present": 1044,
-            "missing": 175,
+            "missing": 177,
             "conflict": 0,
             "na": 0
           },
           "linkedin": {
             "label": "LinkedIn",
             "present": 186,
-            "missing": 1033,
+            "missing": 1035,
             "conflict": 0,
             "na": 0
           },
           "facebook": {
             "label": "Facebook",
             "present": 119,
-            "missing": 1100,
+            "missing": 1102,
             "conflict": 0,
             "na": 0
           },
           "instagram": {
             "label": "Instagram",
             "present": 76,
-            "missing": 1143,
+            "missing": 1145,
             "conflict": 0,
             "na": 0
           },
           "website": {
             "label": "Website",
             "present": 145,
-            "missing": 1074,
+            "missing": 1076,
             "conflict": 0,
             "na": 0
           }
@@ -231,8 +231,8 @@
     },
     "licensedStatesNote": "GVC is licensed in 27 states (gvcmortgage.com state-licenses page plus GA, which Brock confirmed is live): AL, AR, AZ, CO, CT, FL, GA, IL, IN, KS, KY, LA, MA, MI, MO, MS, NC, OH, OK, OR, PA, RI, SC, TN, TX, VA, WI. CA, NJ, WA, NV, NH, MD, UT and others are not licensed.",
     "stateSplitSource": "Source: RETR Loans tab by property state, last 3 months. Shop totals use the table sum (amounts rounded to $1,000), not the chart.",
-    "brokerCount": 38,
-    "contactCount": 1110,
+    "brokerCount": 39,
+    "contactCount": 1112,
     "liveDeskNote": "This preview now seeds the Oct 22, 2026 approved list plus Casey\u2019s Nov 17, 2026 workbook (9 added shops). TPO Price Command had reported the live desk at 22 shops and 671 contacts before these additions.",
     "recruitCentralReference": "Recruit Central / Recruiting Command Center features were read from GVC_Recruiting_Command_Center_v2.xlsx, the Orlando MASTER workbook, recruiting-brock/app/gvc-recruiting-desk-spec.md, recruit-central-quickhits, and the gvc-recruit-central-portal-sends skill. Portal APIs were not called.",
     "build": "public",
@@ -268,24 +268,25 @@
         "WI"
       ],
       "licensedStatesNote": "GVC is licensed in 27 states: AL, AR, AZ, CO, CT, FL, GA, IL, IN, KS, KY, LA, MA, MI, MO, MS, NC, OH, OK, OR, PA, RI, SC, TN, TX, VA, WI. CA, NJ, WA, NV, NH, MD, UT and others are not licensed.",
-      "total": 1219,
-      "inFootprint": 480,
+      "total": 1221,
+      "inFootprint": 481,
       "outOfFootprint": 109,
-      "unknown": 630,
+      "unknown": 631,
       "basis": {
         "loans": 1,
-        "licenses": 588,
-        "unknown": 630
+        "licenses": 589,
+        "unknown": 631
       },
       "basisByFootprint": {
-        "in_footprint:licenses": 479,
+        "in_footprint:licenses": 480,
         "in_footprint:loans": 1,
         "out_of_footprint:licenses": 109,
-        "unknown:unknown": 630
+        "unknown:unknown": 631
       },
-      "publicContacts": 1110,
+      "publicContacts": 1112,
       "publicDroppedOutOfFootprint": 109
-    }
+    },
+    "lastUpdated": "2026-12-22: added 5Star Lending LLC (approved Dec 16, 2026) from Casey Hamilton's Dec 17, 2026 email."
   },
   "stages": [
     {
@@ -335,6 +336,22 @@
       "shopLicenseStates": [
         "FL",
         "GA"
+      ]
+    },
+    {
+      "listName": "5Star Lending LLC",
+      "brokerId": "2526632",
+      "sheetName": "5Star Lending LLC",
+      "onList": true,
+      "ae": "Ashley Dugan",
+      "engine": null,
+      "sheetEngine": null,
+      "loStates": [
+        "OK",
+        "TX"
+      ],
+      "shopLicenseStates": [
+        "TX"
       ]
     },
     {
@@ -1909,6 +1926,230 @@
       },
       "contactCountOutOfFootprint": 0,
       "contactCountMarketable": 11
+    },
+    {
+      "id": "2526632",
+      "companyNmls": "2526632",
+      "name": "5Star Lending LLC",
+      "aliases": [],
+      "ae": "Ashley Dugan",
+      "stage": "approved",
+      "statusNote": null,
+      "pricingEngine": null,
+      "dataSources": [
+        "Casey Hamilton New Client Set-Up (Dec 17, 2026 email)"
+      ],
+      "address": "9014 Chicory Star Ln, Katy, Texas, 77494",
+      "city": "Katy",
+      "state": "TX",
+      "zip": "77494",
+      "companyPhone": "832-573-0903",
+      "primaryContactName": "Hua Gu",
+      "primaryContactEmail": "hua@5star-lending.com",
+      "primaryContactPhone": "832-573-0903",
+      "initialApprovalDate": "2026-12-16",
+      "sheetContactCount": 2,
+      "contactCount": 2,
+      "productionStatus": "pending",
+      "productionLabel": "Production pending",
+      "activeLos": null,
+      "units3mo": null,
+      "volume3mo": null,
+      "unitsYtd": null,
+      "volumeYtd": null,
+      "loCountOffice": null,
+      "productionAsOf": null,
+      "nextStep": "Confirm the onboarding checklist (fees sent, mortgagee, credentials) and map the first-file path",
+      "nextDueDate": null,
+      "flags": [
+        {
+          "code": "casey-new-broker-2026-12-17",
+          "severity": "info",
+          "text": "New approved broker added from Casey Hamilton's Dec 17, 2026 email and updated New Client Set-Up sheet. Approved Dec 16, 2026; AE Ashley Dugan. Encompass setup completed and welcome emails sent by Joe Bardy on Dec 17, 2026. Pricing engine blank on Casey's sheet. RETR enrichment pending.",
+          "createdAt": "2026-12-22T11:00:00-05:00"
+        }
+      ],
+      "website": "https://www.5star-lending.com/",
+      "linkedin": null,
+      "facebook": null,
+      "instagram": null,
+      "nmlsConsumerAccess": "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/2526632",
+      "dba": null,
+      "licensedStatesNote": "TX (company license marked TX on Casey's sheet; Hua Gu licensed OK, TX). Company website confirms NMLS 2526632 and the Katy, TX address.",
+      "uwFee": 1295.0,
+      "shopCompPct": 2.0,
+      "feesSentDate": null,
+      "mortgageeSentDate": null,
+      "estimateCdDate": null,
+      "estCdReceivedDate": null,
+      "branchLicensingSentDate": null,
+      "workbook": {
+        "source": "Casey Hamilton New Client Set-Up (Dec 17, 2026 email)",
+        "sheetName": "5Star Lending LLC",
+        "listName": "5Star Lending LLC",
+        "listMatchScore": 1.0,
+        "onApprovedList": true,
+        "newShop": true,
+        "ae": "Ashley Dugan",
+        "aeList": "Ashley Dugan",
+        "engine": null,
+        "engineList": null,
+        "compPct": 2.0,
+        "uwFee": 1295.0,
+        "credsKey": null,
+        "approval": "2026-12-16",
+        "feesSent": null,
+        "mortgageeSent": null,
+        "estCdRequested": null,
+        "estCdReceived": null,
+        "branchLicensingSent": null,
+        "affiliatedBusiness": null,
+        "address": "9014 Chicory Star Ln, Katy, Texas, 77494",
+        "phone": "832-573-0903",
+        "contactName": "Hua Gu",
+        "contactEmail": "hua@5star-lending.com",
+        "contactPhone": "832-573-0903",
+        "loStates": [
+          "OK",
+          "TX"
+        ],
+        "shopLicenseStates": [
+          "TX"
+        ],
+        "rosterCount": 2,
+        "notes": [],
+        "legend": {},
+        "conflicts": [],
+        "filledFromWorkbook": [],
+        "loStats": {
+          "matched": 0,
+          "new": 2,
+          "priorOnly": 0,
+          "conflictFields": 0,
+          "filledFields": 0
+        }
+      },
+      "stateSplit": "pending",
+      "volumeLicensed3mo": null,
+      "volumeStateTotal3mo": null,
+      "volumeBackedOut3mo": null,
+      "loansLicensed3mo": null,
+      "loansStateTotal3mo": null,
+      "pctKept": null,
+      "topBackedOut": null,
+      "stateSplitNote": "State split pending. Source: RETR Loans tab by property state, last 3 months. Shop totals use the table sum (amounts rounded to $1,000), not the chart.",
+      "firstFile": {
+        "assignedAe": "Ashley Dugan",
+        "targetScenario": "SAMPLE: FHA purchase, borrower-paid \u2014 lead program. The 11/17 borrower-paid comparison was about even with UWM. Do not lead with Conv or VA (those trailed on that run).",
+        "targetScenarioIsSample": true,
+        "firstFileSubmittedDate": null,
+        "firstFileSubmittedIsSample": false,
+        "turnTimePromise": "[TURN TIME \u2014 PLACEHOLDER, agree with UW before quoting]",
+        "uwContactName": "[UW CONTACT \u2014 PLACEHOLDER]",
+        "hasFundedGvcLoan": false,
+        "isQuiet": true,
+        "daysSinceApproval": -28,
+        "incentiveNote": "PLACEHOLDER pending Brandy and Kirk: a UW fee waiver or a first-loan price boost may be considered later. Do not offer either. No comp promises.",
+        "isSample": true,
+        "milestones": [
+          {
+            "code": "submitted",
+            "name": "Submitted",
+            "occurredOn": null,
+            "updateSent": false,
+            "isSample": true
+          },
+          {
+            "code": "conditional_approval",
+            "name": "Conditional approval",
+            "occurredOn": null,
+            "updateSent": false,
+            "isSample": true
+          },
+          {
+            "code": "ctc",
+            "name": "CTC",
+            "occurredOn": null,
+            "updateSent": false,
+            "isSample": true
+          },
+          {
+            "code": "funded",
+            "name": "Funded",
+            "occurredOn": null,
+            "updateSent": false,
+            "isSample": true
+          }
+        ]
+      },
+      "contactCountOutOfFootprint": 0,
+      "contactCountMarketable": 2,
+      "completeness": {
+        "shopPct": 62,
+        "shopMissing": [
+          "engine",
+          "linkedin",
+          "facebook",
+          "instagram",
+          "prod_3mo"
+        ],
+        "loAvgPct": 55,
+        "loCount": 2,
+        "loComplete": 0,
+        "loWithConflicts": 0,
+        "fieldCounts": {
+          "name": {
+            "present": 2,
+            "missing": 0,
+            "conflict": 0
+          },
+          "title": {
+            "present": 2,
+            "missing": 0,
+            "conflict": 0
+          },
+          "nmls_id": {
+            "present": 1,
+            "missing": 1,
+            "conflict": 0
+          },
+          "email": {
+            "present": 2,
+            "missing": 0,
+            "conflict": 0
+          },
+          "cell": {
+            "present": 2,
+            "missing": 0,
+            "conflict": 0
+          },
+          "office": {
+            "present": 0,
+            "missing": 2,
+            "conflict": 0
+          },
+          "states": {
+            "present": 1,
+            "missing": 1,
+            "conflict": 0
+          },
+          "state_ids": {
+            "present": 1,
+            "missing": 1,
+            "conflict": 0
+          },
+          "retr_profile": {
+            "present": 0,
+            "missing": 2,
+            "conflict": 0
+          },
+          "prod_3mo": {
+            "present": 0,
+            "missing": 2,
+            "conflict": 0
+          }
+        }
+      }
     },
     {
       "id": "1181151",
@@ -67132,6 +67373,94 @@
       },
       "footprint": "unknown",
       "footprintBasis": "unknown"
+    },
+    {
+      "id": 1220,
+      "brokerName": "5Star Lending LLC",
+      "companyNmls": "2526632",
+      "firstName": "Hua",
+      "middleName": null,
+      "lastName": "Gu",
+      "suffix": null,
+      "officePhone": null,
+      "cellPhone": null,
+      "email": "hua@5star-lending.com",
+      "nmlsId": "1496461",
+      "statesLicensed": "OK, TX",
+      "stateLicenseIds": null,
+      "receiveRateSheets": false,
+      "title": "Broker",
+      "emailDomainFlag": false,
+      "emailDomainNote": null,
+      "wb": {
+        "source": "Casey Hamilton New Client Set-Up (Dec 17, 2026 email)",
+        "sheetRow": 14,
+        "status": "new"
+      },
+      "completeness": {
+        "corePct": 70,
+        "corePresent": 7,
+        "coreApplicable": 10,
+        "missing": [
+          "office",
+          "retr_profile",
+          "prod_3mo"
+        ],
+        "conflict": [],
+        "socialPresent": 0,
+        "na": []
+      },
+      "localOnlyFields": [
+        "cellPhone",
+        "stateLicenseIds"
+      ],
+      "footprint": "in_footprint",
+      "footprintBasis": "licenses"
+    },
+    {
+      "id": 1221,
+      "brokerName": "5Star Lending LLC",
+      "companyNmls": "2526632",
+      "firstName": "Lyn",
+      "middleName": null,
+      "lastName": "Ran",
+      "suffix": null,
+      "officePhone": null,
+      "cellPhone": null,
+      "email": "lyn@5star-lending.com",
+      "nmlsId": null,
+      "statesLicensed": null,
+      "stateLicenseIds": null,
+      "receiveRateSheets": false,
+      "title": "Processor",
+      "emailDomainFlag": false,
+      "emailDomainNote": null,
+      "wb": {
+        "source": "Casey Hamilton New Client Set-Up (Dec 17, 2026 email)",
+        "sheetRow": 15,
+        "status": "new"
+      },
+      "completeness": {
+        "corePct": 40,
+        "corePresent": 4,
+        "coreApplicable": 10,
+        "missing": [
+          "nmls_id",
+          "office",
+          "states",
+          "state_ids",
+          "retr_profile",
+          "prod_3mo"
+        ],
+        "conflict": [],
+        "socialPresent": 0,
+        "na": []
+      },
+      "localOnlyFields": [
+        "cellPhone"
+      ],
+      "footprint": "unknown",
+      "footprintBasis": "unknown"
     }
   ],
   "activities": [
@@ -68209,6 +68538,15 @@
       "createdBy": "Preview seed",
       "previewSeeded": true,
       "key": "wb-import-2026-12-02"
+    },
+    {
+      "id": 117,
+      "companyNmls": "2526632",
+      "type": "system",
+      "body": "Added from Casey Hamilton's Dec 17, 2026 email (updated New Client Set-Up sheet). AE Ashley Dugan. Approved Dec 16, 2026. Stage seeded as Approved per the preview seeding rule.",
+      "createdAt": "2026-12-22T11:00:00-05:00",
+      "createdBy": "Preview seed",
+      "previewSeeded": true
     }
   ],
   "reminders": [
@@ -68591,6 +68929,16 @@
       "createdBy": "Preview seed",
       "previewSeeded": true,
       "kind": "needs-info"
+    },
+    {
+      "id": 39,
+      "companyNmls": "2526632",
+      "title": "Confirm the onboarding checklist (fees sent, mortgagee, credentials) and map the first-file path",
+      "dueDate": null,
+      "completedAt": null,
+      "createdBy": "Preview seed",
+      "previewSeeded": true,
+      "kind": "wb-new"
     }
   ],
   "leaders": [
